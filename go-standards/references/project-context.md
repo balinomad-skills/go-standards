@@ -84,19 +84,11 @@ User may override any axis at this point or at any time during the session.
 
 **Output format for non-strict alternatives:**
 
-```go
-// go 1.21: compatible with declared version:
-for _, u := range urls {
-    u := u // capture loop variable
-    go process(u)
-}
+1. Show the compatible code under `Compatible (Go <floor>):`.
+2. Show the newer-version alternative under `Newer alternative (Go <version>+):`.
+3. Add `Requires: go <version> in go.mod.` after the alternative.
 
-// go 1.22 alternative: loop variable capture fixed, copy not needed:
-for _, u := range urls {
-    go process(u)
-}
-// Requires bumping go.mod to `go 1.22`. Recommend if upgrading is feasible.
-```
+See `references/modernize.md`, section "Non-strict alternative format", for a worked example.
 
 ### Rule 2: Session override
 

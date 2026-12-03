@@ -14,6 +14,24 @@ Go 1.26 rewrote `go fix` on top of the same analysis framework `go vet` uses, an
 
 With gopls analysis enabled in your editor, the modernize suite flags opportunities as hints. Individual analysers are listed in `golang.org/x/tools/go/analysis/passes/modernize`.
 
+## Non-strict alternative format
+
+Use this structure when the project is non-strict and a newer Go version enables a better solution.
+
+**Compatible (Go 1.20):**
+
+```go
+log.Printf("request completed: method=%s path=%s", method, path)
+```
+
+**Newer alternative (Go 1.21+):**
+
+```go
+slog.Info("request completed", "method", method, "path", path)
+```
+
+`Requires: go 1.21 in go.mod.`
+
 ## Go 1.21: builtins and new packages
 
 ### min / max builtins
