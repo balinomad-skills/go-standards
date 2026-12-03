@@ -4,7 +4,7 @@ Covers `encoding/json` (and, as of Go 1.27, `encoding/json/v2`) struct tags, cus
 
 ## encoding/json v1 vs v2 (Go 1.27+)
 
-Go 1.27 promoted `encoding/json/v2` from experimental to a stable API, alongside the lower-level `encoding/json/jsontext` streaming package. The original `encoding/json` package (now informally "v1") is unaffected by the Go 1 compatibility promise and is not going away; as of 1.27 it is internally backed by the v2 implementation, which measurably speeds up unmarshaling while keeping v1's API and behavior unchanged for existing callers.
+Go 1.27 promoted `encoding/json/v2` from experimental to a stable API, alongside the lower-level `encoding/json/jsontext` streaming package. The original `encoding/json` package (now informally "v1") is unaffected by the v2 change, remains covered by the Go 1 compatibility promise, and is not going away; as of 1.27 it is internally backed by the v2 implementation, which measurably speeds up unmarshaling while keeping v1's API and behavior unchanged for existing callers.
 
 Decide per project, not per file:
 
@@ -15,7 +15,7 @@ The single behavior difference most likely to bite during a v1-to-v2 migration: 
 
 The examples below use v1 syntax, which remains the more common baseline; each includes a note where v2 differs.
 
-The v2 package adds streaming entry points that do not buffer the whole value: `MarshalWrite`, `MarshalEncode`, `UnmarshalRead`, and `UnmarshalDecode`. All v2 functions accept variadic `Options`, so encode and decode settings are explicit rather than global.
+The v2 package adds streaming entry points that do not buffer the whole value: `MarshalWrite`, `MarshalEncode`, `UnmarshalRead`, and `UnmarshalDecode`. The v2 marshal and unmarshal functions accept variadic `Options`, so encode and decode settings are explicit rather than global.
 
 If a Go 1.27 binary needs the v1 implementation for compatibility, build with `GOEXPERIMENT=nojsonv2`. The opt-out is expected to be removed in a later release.
 

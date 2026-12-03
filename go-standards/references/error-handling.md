@@ -92,7 +92,7 @@ return fmt.Errorf("query user: %w", err)
 
 ## Panic
 
-`panic` is for programmer errors detected at startup or in `main`. Library code has no startup phase, so a panic there has no recovery path.
+`panic` is for unrecoverable programmer errors. Library code should return an error so the caller decides whether to panic or recover.
 
 ```go
 // OK in main

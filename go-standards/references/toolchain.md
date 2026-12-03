@@ -6,13 +6,13 @@
 
 ### Build and module hygiene
 
-| Tool         | Scope | Purpose                      | Use when                                      | Invocation       | Pin                  | Minimum Go |
-| ------------ | ----- | ---------------------------- | --------------------------------------------- | ---------------- | -------------------- | ---------- |
-| `go build`   | all   | Compile packages and binaries | Compiling any Go program                      | `go build ./...` | `toolchain` directive | 1.21       |
-| `go vet`     | all   | Static correctness checks    | Minimum static analysis before every commit    | `go vet ./...`   | `toolchain` directive | 1.21       |
-| `go mod tidy` | all   | Keep `go.mod` and `go.sum` clean | After any dependency change                | `go mod tidy`    | `toolchain` directive | 1.21       |
-| `go mod vendor` | all | Vendor dependencies        | Reproducible or airgapped builds               | `go mod vendor`  | `toolchain` directive | 1.21       |
-| `go fix`     | all   | Apply standard modernizers   | After a toolchain upgrade (see Modernisation)  | `go fix ./...`   | `toolchain` directive | 1.26       |
+| Tool            | Scope | Purpose                          | Use when                                      | Invocation       | Pin                   | Minimum Go |
+| --------------- | ----- | -------------------------------- | --------------------------------------------- | ---------------- | --------------------- | ---------- |
+| `go build`      | all   | Compile packages and binaries    | Compiling any Go program                      | `go build ./...` | `toolchain` directive | 1.21       |
+| `go vet`        | all   | Static correctness checks        | Minimum static analysis before every commit   | `go vet ./...`   | `toolchain` directive | 1.21       |
+| `go mod tidy`   | all   | Keep `go.mod` and `go.sum` clean | After any dependency change                   | `go mod tidy`    | `toolchain` directive | 1.21       |
+| `go mod vendor` | all   | Vendor dependencies              | Reproducible or airgapped builds              | `go mod vendor`  | `toolchain` directive | 1.21       |
+| `go fix`        | all   | Apply standard modernizers       | After a toolchain upgrade (see Modernisation) | `go fix ./...`   | `toolchain` directive | 1.26       |
 
 Vendor dependencies when the build must be reproducible or airgapped. Commit `vendor/` and build with `go build -mod=vendor ./...`.
 
@@ -20,48 +20,48 @@ For reproducible builds, use `go build -trimpath -buildvcs=false -ldflags '-s -w
 
 ### Formatting and imports
 
-| Tool        | Scope | Purpose                     | Use when                     | Invocation                | Pin                  | Minimum Go |
-| ----------- | ----- | --------------------------- | ---------------------------- | ------------------------- | -------------------- | ---------- |
-| `gofmt`     | all   | Canonical formatting        | Minimum formatter            | `gofmt -w .`              | `toolchain` directive | 1.21       |
-| `goimports` | all   | Format and manage imports   | Imports change often         | `go tool goimports -w .`  | `tool` directive      | 1.24       |
-| `gofumpt`   | all   | Stricter `gofmt`            | New projects                 | `go tool gofumpt -w .`    | `tool` directive      | 1.24       |
+| Tool        | Scope | Purpose                   | Use when             | Invocation               | Pin                   | Minimum Go |
+| ----------- | ----- | ------------------------- | -------------------- | ------------------------ | --------------------- | ---------- |
+| `gofmt`     | all   | Canonical formatting      | Minimum formatter    | `gofmt -w .`             | `toolchain` directive | 1.21       |
+| `goimports` | all   | Format and manage imports | Imports change often | `go tool goimports -w .` | `tool` directive      | 1.24       |
+| `gofumpt`   | all   | Stricter `gofmt`          | New projects         | `go tool gofumpt -w .`   | `tool` directive      | 1.24       |
 
 `gofumpt` is a stricter superset of `gofmt` that enforces additional blank-line and grouping rules. Prefer `gofumpt` for new projects; it subsumes `gofmt` so they do not conflict. Use `gofmt` as the minimum bar when the project already has a formatter choice locked in.
 
 ### Linting and static analysis
 
-| Tool             | Scope | Purpose                 | Use when                                                | Invocation                            | Pin              | Minimum Go |
-| ---------------- | ----- | ----------------------- | ------------------------------------------------------- | ------------------------------------- | ---------------- | ---------- |
-| `golangci-lint`  | all   | Broad linting           | See Linter: golangci-lint                               | `go tool golangci-lint run ./...`     | `tool` directive | 1.24       |
-| `gosec`          | all   | Security scanning       | Enabled through `golangci-lint` (see Security)          | `go tool golangci-lint run ./...`     | `golangci-lint`  | 1.24       |
-| `fieldalignment` | all   | Struct field ordering   | Enabled through `golangci-lint` (see Performance)       | `go tool golangci-lint run ./...`     | `golangci-lint`  | 1.24       |
+| Tool                     | Scope | Purpose               | Use when                                          | Invocation                        | Pin              | Minimum Go |
+| ------------------------ | ----- | --------------------- | ------------------------------------------------- | --------------------------------- | ---------------- | ---------- |
+| `golangci-lint`          | all   | Broad linting         | See Linter: golangci-lint                         | `go tool golangci-lint run ./...` | `tool` directive | 1.24       |
+| `gosec`                  | all   | Security scanning     | Enabled through `golangci-lint` (see Security)    | `go tool golangci-lint run ./...` | `golangci-lint`  | 1.24       |
+| `fieldalignment` (govet) | all   | Struct field ordering | Enabled through `golangci-lint` (see Performance) | `go tool golangci-lint run ./...` | `golangci-lint`  | 1.24       |
 
 ### Security and vulnerabilities
 
-| Tool          | Scope | Purpose               | Use when                                                          | Invocation                 | Pin              | Minimum Go |
-| ------------- | ----- | --------------------- | ----------------------------------------------------------------- | -------------------------- | ---------------- | ---------- |
+| Tool          | Scope | Purpose               | Use when                                                                      | Invocation                  | Pin              | Minimum Go |
+| ------------- | ----- | --------------------- | ----------------------------------------------------------------------------- | --------------------------- | ---------------- | ---------- |
 | `govulncheck` | CI    | Known vulnerabilities | Before adoption and on every dependency update (see `references/packages.md`) | `go tool govulncheck ./...` | `tool` directive | 1.24       |
 
 ### Testing
 
-| Tool           | Scope | Purpose                    | Use when          | Invocation                     | Pin                    | Minimum Go           |
-| -------------- | ----- | -------------------------- | ----------------- | ------------------------------ | ---------------------- | -------------------- |
-| `go test`      | test  | Run tests and benchmarks   | See Testing       | `go test ./...`                | `toolchain` directive  | 1.21                 |
-| `goleak`       | test  | Goroutine leak detection   | See Testing       | Import in test code            | `go.mod` requirement   | Pinned module release |
-| `go tool cover` | test  | Coverage report            | See Testing       | `go tool cover -html=cov.out`  | `toolchain` directive  | 1.21                 |
+| Tool            | Scope | Purpose                  | Use when    | Invocation                    | Pin                   | Minimum Go            |
+| --------------- | ----- | ------------------------ | ----------- | ----------------------------- | --------------------- | --------------------- |
+| `go test`       | test  | Run tests and benchmarks | See Testing | `go test ./...`               | `toolchain` directive | 1.21                  |
+| `goleak`        | test  | Goroutine leak detection | See Testing | Import in test code           | `go.mod` requirement  | Pinned module release |
+| `go tool cover` | test  | Coverage report          | See Testing | `go tool cover -html=cov.out` | `toolchain` directive | 1.21                  |
 
 ### Performance
 
-| Tool            | Scope | Purpose                    | Use when                        | Invocation                      | Pin              | Minimum Go |
-| --------------- | ----- | -------------------------- | ------------------------------- | ------------------------------- | ---------------- | ---------- |
-| `go tool pprof` | local | CPU and memory profiles    | Profile before optimising (see Performance) | `go tool pprof cpu.prof` | `toolchain` directive | 1.21       |
-| `benchstat`     | local | Compare benchmark runs     | Statistical comparison (see Performance) | `go tool benchstat old.txt new.txt` | `tool` directive | 1.24       |
+| Tool            | Scope | Purpose                 | Use when                                    | Invocation                          | Pin                   | Minimum Go |
+| --------------- | ----- | ----------------------- | ------------------------------------------- | ----------------------------------- | --------------------- | ---------- |
+| `go tool pprof` | local | CPU and memory profiles | Profile before optimising (see Performance) | `go tool pprof cpu.prof`            | `toolchain` directive | 1.21       |
+| `benchstat`     | local | Compare benchmark runs  | Statistical comparison (see Performance)    | `go tool benchstat old.txt new.txt` | `tool` directive      | 1.24       |
 
 ### Release
 
-| Tool         | Scope   | Purpose                          | Use when | Invocation                    | Pin            | Minimum Go    |
-| ------------ | ------- | -------------------------------- | -------- | ----------------------------- | -------------- | ------------- |
-| `GoReleaser` | release | Binary builds and GitHub Releases | See CI   | `goreleaser release --clean`  | exact version  | Pinned release |
+| Tool         | Scope   | Purpose                           | Use when | Invocation                   | Pin       | Minimum Go     |
+| ------------ | ------- | --------------------------------- | -------- | ---------------------------- | --------- | -------------- |
+| `GoReleaser` | release | Binary builds and GitHub Releases | See CI   | `goreleaser release --clean` | `v2.20.3` | Pinned release |
 
 ## Tool selection rules
 
@@ -69,6 +69,7 @@ For reproducible builds, use `go build -trimpath -buildvcs=false -ldflags '-s -w
 - Use `go vet` as the minimum static analysis and `golangci-lint` for broader checks. Do not enable duplicate linters.
 - Use the same tool pin sources locally and in CI.
 - Pin every CI tool to an exact version, and see `references/ci.md` for the CI-wide rule.
+- An action-provided tool is an exception to the exact-version rule only when the action exposes no exact version input. Pin the action to a stable major tag and treat that tag as the pin source.
 - Prefer a separate tools module for CI-only tools.
 - Use `@latest` only in the explicit `go get -tool` upgrade command.
 - Update `go.mod`, `go.sum`, and CI together on a tool upgrade.
@@ -128,6 +129,7 @@ linters:
     govet:
       enable:
         - shadow # variable shadowing (requires explicit enable; slow)
+        - fieldalignment # struct field alignment
 ```
 
 Enable `gosec` through `golangci-lint` for security scanning. See `references/security.md` and the tool inventory above.

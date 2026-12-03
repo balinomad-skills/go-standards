@@ -30,7 +30,7 @@ Scan for release context based ONLY on files currently provided. Sources in orde
 
 | Source               | Signal                                                     |
 | -------------------- | ---------------------------------------------------------- |
-| `go.mod` module path | `/v2`, `/v3` suffix = major version in progress            |
+| `go.mod` module path | `/v2`, `/v3` suffix = major version 2 or later             |
 | `CHANGELOG.md`       | Nearest version header (e.g. `## [2.0.0]` vs `## [1.4.2]`) |
 | `version.go`         | Version constant value                                     |
 | Conversation         | Explicit statements                                        |

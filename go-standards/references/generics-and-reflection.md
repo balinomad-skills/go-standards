@@ -1,6 +1,6 @@
 # Generics and Reflection
 
-Generics (type parameters, Go 1.18+) and reflection (the `reflect` package) both let code operate across types. Prefer generics: they are checked at compile time and carry no per-call dispatch cost for most instantiations. Reach for reflection only when the set of types is not known until runtime, or when working with struct tags.
+Generics (type parameters, Go 1.18+) and reflection (the `reflect` package) both let code operate across types. Prefer generics: they are checked at compile time. Generics usually avoid interface dispatch, but the compiler may use dictionaries; benchmark before assuming zero dispatch cost. Reach for reflection only when the set of types is not known until runtime, or when working with struct tags.
 
 ## When to Use Generics
 
@@ -124,7 +124,7 @@ Interface methods still cannot declare their own type parameters, and a generic 
 
 ## Type Inference Limits
 
-Go infers type arguments from function arguments, not from return values or surrounding context alone.
+Before Go 1.27, inference used function arguments. Go 1.27 also uses assignment and conversion targets. Return values are not used.
 
 ```go
 // Inferred from the call: T = int
@@ -176,7 +176,7 @@ func FieldNames(v any) []string {
 
 ### Reflection costs
 
-Reflection allocates, bypasses inlining, and defeats most compiler optimizations. A reflection-heavy hot path is commonly 10 to 50 times slower than the equivalent direct code. Cache `reflect.Type` and `reflect.Value` lookups outside the hot loop when reflection cannot be avoided, and profile before accepting the cost (`references/performance.md`).
+Reflection allocates, bypasses inlining, and defeats most compiler optimizations. A reflection-heavy hot path is substantially slower than the equivalent direct code. Cache `reflect.Type` and `reflect.Value` lookups outside the hot loop when reflection cannot be avoided, and profile before accepting the cost (`references/performance.md`).
 
 ### Struct tag reading
 

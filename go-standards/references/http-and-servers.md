@@ -22,11 +22,7 @@ func getUser(w http.ResponseWriter, r *http.Request) {
 
 ### Pattern precedence
 
-When more than one pattern could match a request, ServeMux picks the most specific:
-
-1. An exact segment beats a wildcard segment (`/users/admin` beats `/users/{id}`).
-2. A longer pattern beats a shorter one.
-3. A method-qualified pattern beats a method-agnostic one for the same path.
+When more than one pattern could match a request, ServeMux picks the more specific pattern. A pattern is more specific when it matches a strict subset of the requests matched by the other pattern. If neither pattern is more specific, registration panics.
 
 ```go
 mux.HandleFunc("GET /users/admin", handleAdmin)  // wins for GET /users/admin
@@ -156,7 +152,7 @@ func getUser(w http.ResponseWriter, r *http.Request) {
 
 ## Reusing http.Client
 
-Never construct a new `http.Client` per request; each one owns its own connection pool, and constructing one per call defeats keep-alive and forces a fresh TCP and TLS handshake every time.
+Never construct a new `http.Client` per request. A client with its own `Transport` owns a separate pool; a client with a nil `Transport` uses `http.DefaultTransport` and shares its pool. Constructing a client per call defeats keep-alive and forces a fresh TCP and TLS handshake every time. Reuse one client anyway.
 
 ```go
 var httpClient = &http.Client{

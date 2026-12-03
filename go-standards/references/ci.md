@@ -23,7 +23,7 @@ Always check the GitHub Marketplace for the latest major version of each action 
 
 **Permissions:** Follow least-privilege per job. Set `permissions: read-all` at the top level and grant elevated permissions only where needed.
 
-**Pin every CI dependency.** Never use `latest`, `main`, or `master` for a tool, action, or container image reference. Pin every Go tool to an exact version through the `tool` directive or a versioned requirement. Pin every action to a stable major tag at minimum. Pin to a commit SHA when the repository's supply-chain policy requires it. Pin container images to an exact tag or digest. Floating refs allow supply-chain injection.
+**Pin every CI dependency.** Never use `latest`, `main`, or `master` for a tool, action, or container image reference. Pin every Go tool to an exact version through the `tool` directive or a versioned requirement. Pin every action to a stable major tag at minimum. An action-provided tool is an exception to the exact-version rule only when the action exposes no exact version input; in that case, the action tag is the pin source. Pin to a commit SHA when the repository's supply-chain policy requires it. Pin container images to an exact tag or digest. Floating refs allow supply-chain injection.
 
 **fail-fast:** Set `fail-fast: false` on Go version matrices so a failure on one version does not cancel other jobs.
 
@@ -55,9 +55,9 @@ jobs:
       fail-fast: false
       matrix:
         # Adapt to your go.mod minimum version:
-        # go 1.26 → ["1.26", "1.27", "stable"]
-        # go 1.27 → ["1.27", "stable"]
-        go: ["1.26", "1.27", "stable"]
+        # go 1.26 → ["1.26", "1.27"]
+        # go 1.27 → ["1.27"]
+        go: ["1.26", "1.27"]
 
     steps:
       - uses: actions/checkout@v7
@@ -110,7 +110,7 @@ jobs:
 
       - uses: actions/setup-go@v7
         with:
-          go-version: stable
+          go-version-file: go.mod
           cache: false # golangci-lint manages its own cache
 
       - uses: golangci/golangci-lint-action@v9
@@ -142,7 +142,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: stable
+          go-version-file: go.mod
       - run: go tool govulncheck ./...
 
   codeql:
@@ -203,10 +203,11 @@ jobs:
 
       - uses: actions/setup-go@v7
         with:
-          go-version: stable
+          go-version-file: go.mod
 
       - uses: goreleaser/goreleaser-action@v7
         with:
+          version: v2.20.3
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -216,13 +217,13 @@ For a library with no binaries, `gh release create` is sufficient. Use GoRelease
 
 ## Common CI mistakes
 
-| Mistake                             | Fix                                                       |
-| ----------------------------------- | --------------------------------------------------------- |
-| Missing `-race` in tests            | Always use `go test -race`                                |
-| No `-shuffle=on`                    | Randomise order to catch inter-test dependencies          |
-| Caching integration test results    | Use `-count=1` to disable caching                         |
-| `go mod tidy` not checked           | Add tidy + `git diff --exit-code` step                    |
-| `fail-fast: true` on version matrix | One version failing should not cancel other jobs          |
-| Floating action refs (`@master`)    | Pin to stable major version (`@v7`)                       |
-| No `permissions` block              | Set least-privilege per job; do not rely on repo default  |
-| Ignoring `govulncheck` findings     | Fix or suppress with an explicit `//nolint` justification |
+| Mistake                             | Fix                                                                                         |
+| ----------------------------------- | ------------------------------------------------------------------------------------------- |
+| Missing `-race` in tests            | Always use `go test -race`                                                                  |
+| No `-shuffle=on`                    | Randomise order to catch inter-test dependencies                                            |
+| Caching integration test results    | Use `-count=1` to disable caching                                                           |
+| `go mod tidy` not checked           | Add tidy + `git diff --exit-code` step                                                      |
+| `fail-fast: true` on version matrix | One version failing should not cancel other jobs                                            |
+| Floating action refs (`@master`)    | Pin to stable major version (`@v7`)                                                         |
+| No `permissions` block              | Set least-privilege per job; do not rely on repo default                                    |
+| Ignoring `govulncheck` findings     | Fix the vulnerability or document an accepted risk. `govulncheck` does not honor `//nolint` |

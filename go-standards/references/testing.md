@@ -121,7 +121,7 @@ func TestWithTempFile(t *testing.T) {
 }
 ```
 
-Never rely on `defer` alone for test cleanup. A single `defer` statement does not guarantee execution after an early return or after `t.Fatal`/`t.FailNow` invoked from a helper function; always register teardown with `t.Cleanup`.
+Use `t.Cleanup` for teardown registered by helpers. A `defer` in the test function does run after `t.Fatal`/`FailNow` because `FailNow` calls `runtime.Goexit`.
 
 ## Test helpers
 
@@ -221,7 +221,7 @@ The `-shuffle=on` flag randomises test execution order within each package. This
 
 ## Goroutine leak detection
 
-Add `goleak` as a module requirement. The tool inventory in `references/toolchain.md` records the version pin for `goleak`. Use `goleak` to ensure tests do not leave goroutines running after they complete:
+Add `goleak` as a module requirement. The tool inventory in `references/toolchain.md` records the pin source for `goleak`. Use `goleak` to ensure tests do not leave goroutines running after they complete:
 
 ```go
 import "go.uber.org/goleak"

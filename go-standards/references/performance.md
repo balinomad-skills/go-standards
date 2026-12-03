@@ -41,7 +41,7 @@ Use the `fieldalignment` linter through `golangci-lint` to catch this automatica
 
 ## Slice and map pre-allocation
 
-Always pre-allocate when the size is known or estimable. Growth allocations and copies are the most common source of unnecessary GC pressure.
+Always pre-allocate when the size is known or estimable. Growth allocations and copies are a common source of unnecessary GC pressure.
 
 ```go
 // BAD: repeated allocations as slice grows
@@ -86,7 +86,7 @@ The GC may reclaim pool objects at any time: do not use `sync.Pool` for objects 
 Avoid string concatenation in loops. It allocates a new string each iteration:
 
 ```go
-// BAD: O(n²) allocations
+// BAD: O(n) allocations and O(n²) total copying
 s := ""
 for _, part := range parts {
     s += part

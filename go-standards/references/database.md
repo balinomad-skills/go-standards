@@ -90,7 +90,7 @@ Prefer a pointer type (`*string`, `*int64`) over `sql.NullString`/`sql.NullInt64
 
 ## Avoiding N+1 Query Loops
 
-Issuing one query per row of an earlier result set is the most common Go-side database performance defect, and it is a Go loop-structure problem as much as a SQL one:
+Issuing one query per row of an earlier result set is a common Go-side database performance defect, and it is a Go loop-structure problem as much as a SQL one:
 
 ```go
 // Wrong: one query per user, N+1 round trips

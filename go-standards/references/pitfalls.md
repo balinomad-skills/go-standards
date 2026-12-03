@@ -4,7 +4,7 @@ Patterns that are syntactically valid Go but behaviourally wrong. Flag these dur
 
 ## Nil interface trap
 
-A typed nil is not a nil interface. An interface value is nil only when both its type and value are nil. This is the most counterintuitive bug in Go.
+A typed nil is not a nil interface. An interface value is nil only when both its type and value are nil.
 
 ```go
 type MyError struct{ msg string }
@@ -115,7 +115,7 @@ func process() {
 }
 ```
 
-This is the same rule that makes `defer mu.Unlock()` safe regardless of what `mu` is reassigned to later: `mu` itself, a fixed reference, is captured at the `defer` line, and there is no expression evaluation left to postpone. It becomes a bug specifically when the deferred call's arguments are computed from values that change before the function returns, as in the example above, or when a named return value is read by a plain (non-closure) deferred call instead of being modified by the closure form used to adjust a named return after the fact.
+The same capture rule applies to `defer mu.Unlock()`. A pointer variable is captured by value at the `defer` line, so reassigning the pointer does not change which mutex the deferred call unlocks. A value `sync.Mutex` is addressed at the `defer` line, so reassigning the variable changes the mutex that the deferred call unlocks. The pattern becomes a bug when the deferred call's arguments are computed from values that change before the function returns, as in the example above, or when a named return value is read by a plain (non-closure) deferred call instead of being modified by the closure form used to adjust a named return after the fact.
 
 ## Append aliasing
 
@@ -137,7 +137,7 @@ b := a[:2:2]  // cap=2; append will allocate a new backing array
 
 ## Map iteration order
 
-Map iteration order in Go is intentionally randomised on each run. Never write code that depends on map key order.
+Map iteration order is not specified and can vary between iterations. Never write code that depends on map key order.
 
 ```go
 // BAD: output is non-deterministic
@@ -240,7 +240,7 @@ type Response struct {
     Items []string `json:"items"`
 }
 
-// BAD: Items marshals to null if no items
+// BAD under v1: Items marshals to null if no items; under v2 it marshals to []
 func handler() Response { return Response{} }
 
 // GOOD: Items marshals to []
