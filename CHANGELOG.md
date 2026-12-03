@@ -4,6 +4,38 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-03
+
+### Added
+
+- A package and dependency selection reference covering standard-library-first choices, third-party package evaluation, and dependency hygiene.
+- A tool inventory in the toolchain reference covering build, formatting, linting, security, testing, performance, and release tools, with pin sources and minimum Go versions.
+- Security guidance on unsafe `filepath.Join` use for untrusted paths, with `os.Root` as the Go 1.24+ confinement mechanism.
+- Install instructions for skills.sh and SkillMD.
+- A non-strict alternative format for modernisation guidance.
+- Top-level MIT license metadata and a structural check that enforces it.
+- Independent script versioning in `scripts/SCRIPT-VERSION`.
+
+### Changed
+
+- Reference routing now applies every matching topic row, and package selection routes to `references/packages.md`.
+- Package selection guidance moved from the toolchain reference to `references/packages.md`.
+- Toolchain guidance now pins Go tools through the `tool` and `toolchain` directives and reserves `@latest` for explicit upgrades.
+- CI examples now use `go-version-file: go.mod`, a `1.26` and `1.27` matrix without `stable`, and a pinned GoReleaser `v2.20.3`.
+- `govulncheck` and `benchstat` examples now run through `go tool`.
+- Repository scripts now use the fixed `go-standards` directory name and a shared `scripts/SCRIPT-VERSION`.
+- Panic guidance now distinguishes unrecoverable programmer errors from library errors.
+- Session output for non-strict alternatives now uses compatible and newer-alternative blocks.
+- Removed unused `metadata.tags` from `SKILL.md`.
+
+### Fixed
+
+- Corrected claims about `encoding/json` v1 compatibility, Go 1.27 type inference, generic dispatch costs, reflection performance, `ServeMux` pattern precedence, `http.Client` connection pooling, map iteration order, deferred mutex capture, and test cleanup behavior.
+- Corrected the Go 1.27 `embedlit` modernizer description.
+- Corrected the `govulncheck` suppression guidance and the issue template example.
+- Corrected the `go.mod` module path release signal.
+- Corrected unsupported superlatives in the database, performance, and pitfalls references.
+
 ## [1.1.0] - 2026-11-27
 
 ### Added

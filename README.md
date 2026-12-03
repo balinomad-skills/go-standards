@@ -65,10 +65,11 @@ An always-on standard for Go code, from a single function to a released service.
 - Interface design: functional options and struct embedding
 - Generics: type parameters, constraints, and reflection
 - Project and module layout
+- Package selection: standard library first, third-party evaluation, and dependency hygiene
 - Performance: allocations and profiling
 - Security: input validation and cryptography
 - Testing: benchmarks, fuzz tests, mocking, and goroutine leak detection
-- Tooling: linting configuration, library selection, and local development setup
+- Tooling: linting configuration and local development setup
 - CI/CD: GitHub Actions, Dependabot, and GoReleaser
 - Modernisation: new language features and standard-library upgrades
 - Observability: structured logging, metrics, and tracing

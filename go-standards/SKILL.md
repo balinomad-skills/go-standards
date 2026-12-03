@@ -4,10 +4,9 @@ description: |
     Triggers on all Go coding tasks: writing, reviewing, debugging, improving, or discussing the design of Go code, whether or not any file or code is produced. Applies idiomatic Go standards: error handling, naming, concurrency, interfaces, generics, performance, security, testing, HTTP services, database access, encoding, CLI applications, configuration, build/distribution, tooling, and CI for Go projects. Also triggers when .go files, go.mod, or go.sum are present. Keywords: golang, goroutine, go module, Go project, Go service, generics, net/http, database/sql, encoding/json. Does not apply to general software engineering questions that mention Go incidentally, or to non-Go code in a mixed-language project.
 license: MIT
 metadata:
-    version: 1.1.0
-    updated: 2026-11-27
+    version: 1.2.0
+    updated: 2026-12-03
     go_reviewed: 1.27.4
-    tags: [code, go]
 ---
 
 # Go/Golang Standards
