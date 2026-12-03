@@ -37,7 +37,7 @@ type Good struct {
 }
 ```
 
-Use `fieldalignment` from `golang.org/x/tools/go/analysis/passes/fieldalignment` or `golangci-lint` with the `fieldalignment` linter to catch this automatically.
+Use the `fieldalignment` linter through `golangci-lint` to catch this automatically. See the tool inventory in `references/toolchain.md`.
 
 ## Slice and map pre-allocation
 
@@ -185,6 +185,5 @@ go test -bench=BenchmarkX -benchmem -count=5 ./...
 Use `benchstat` to compare runs statistically:
 
 ```bash
-go install golang.org/x/perf/cmd/benchstat@latest
-benchstat old.txt new.txt
+go tool benchstat old.txt new.txt
 ```

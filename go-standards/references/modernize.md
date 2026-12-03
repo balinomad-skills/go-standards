@@ -180,7 +180,7 @@ Prefer `clear(m)` over `m = make(map[K]V)` when the map will be reused, to avoid
 
 ## Go 1.24: go.mod tool directive
 
-Go 1.24 added a `tool` directive to `go.mod`, letting a module declare build-tool dependencies (linters, code generators) the same way it declares library dependencies, tracked in `go.sum` and installable with `go get -tool` / runnable with `go tool <name>`, without a separate `tools.go` file using a blank import as a workaround.
+Go 1.24 added a `tool` directive to `go.mod`. The directive lets a module declare build-tool dependencies, such as linters and code generators. It treats them the same way as library dependencies. See `references/toolchain.md` for the pinning and `go tool` workflow.
 
 ```go
 // go.mod

@@ -15,13 +15,15 @@ This reference covers writing production-grade GitHub Actions workflows for Go p
 | Release       | `goreleaser/goreleaser-action`        | Binary builds + GitHub Release  |
 | Deps          | Dependabot / Renovate                 | Automated dependency updates    |
 
+The inventory in `references/toolchain.md` defines the tool entries in this table. Action and service entries are outside that inventory.
+
 Always check the GitHub Marketplace for the latest major version of each action before writing YAML; action versions go stale quickly.
 
 ## Workflow structure rules
 
 **Permissions:** Follow least-privilege per job. Set `permissions: read-all` at the top level and grant elevated permissions only where needed.
 
-**Pin action versions** to the latest stable major tag (`@v7`, not `@main` or `@master`). Floating refs allow supply-chain injection.
+**Pin every CI dependency.** Never use `latest`, `main`, or `master` for a tool, action, or container image reference. Pin every Go tool to an exact version through the `tool` directive or a versioned requirement. Pin every action to a stable major tag at minimum. Pin to a commit SHA when the repository's supply-chain policy requires it. Pin container images to an exact tag or digest. Floating refs allow supply-chain injection.
 
 **fail-fast:** Set `fail-fast: false` on Go version matrices so a failure on one version does not cancel other jobs.
 
@@ -112,8 +114,6 @@ jobs:
           cache: false # golangci-lint manages its own cache
 
       - uses: golangci/golangci-lint-action@v9
-        with:
-          version: latest
 ```
 
 Configure linters in `.golangci.yml` at the repo root. See `references/toolchain.md` for the recommended linter list.
@@ -143,9 +143,7 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version: stable
-      - run: |
-          go install golang.org/x/vuln/cmd/govulncheck@latest
-          govulncheck ./...
+      - run: go tool govulncheck ./...
 
   codeql:
     runs-on: ubuntu-latest
@@ -209,7 +207,6 @@ jobs:
 
       - uses: goreleaser/goreleaser-action@v7
         with:
-          version: latest
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -223,12 +223,14 @@ resp, err := client.Get(url)
 
 ## gosec linter
 
-Add `gosec` to the golangci-lint configuration to catch security issues automatically:
+Enable `gosec` through `golangci-lint` to catch security issues automatically:
 
 ```yaml
 linters:
   enable:
     - gosec
 ```
+
+The tool inventory in `references/toolchain.md` records the version pin for `gosec`.
 
 Key rules it enforces: hardcoded credentials (G101), SQL injection (G202), file path traversal (G304), weak crypto (G401/G501), `math/rand` for security (G404), missing TLS verification (G402).

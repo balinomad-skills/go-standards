@@ -221,7 +221,7 @@ The `-shuffle=on` flag randomises test execution order within each package. This
 
 ## Goroutine leak detection
 
-Use `goleak` to ensure tests do not leave goroutines running after they complete:
+Add `goleak` as a module requirement. The tool inventory in `references/toolchain.md` records the version pin for `goleak`. Use `goleak` to ensure tests do not leave goroutines running after they complete:
 
 ```go
 import "go.uber.org/goleak"
