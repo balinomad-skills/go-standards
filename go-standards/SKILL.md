@@ -44,11 +44,12 @@ The session-start protocol is strictly delegated to `references/project-context.
 | API design, interface patterns, functional options, struct embedding                 | `references/interfaces.md`                                                                                  |
 | Generics, type parameters, constraints, reflection                                   | `references/generics-and-reflection.md`                                                                     |
 | New project or module layout                                                         | `references/project-structure.md`                                                                           |
-| Performance, allocations, profiling                                                  | `references/performance.md`                                                                                 |
+| Performance, allocations, profiling, benchmark comparison                            | `references/performance.md`                                                                                 |
 | Security, input validation, crypto                                                   | `references/security.md`                                                                                    |
-| Tests, benchmarks, fuzz tests, mocking, goroutine leak detection                     | `references/testing.md`                                                                                     |
-| Toolchain selection (`go`/`toolchain`, `GOTOOLCHAIN`), linting, libraries, local dev | `references/toolchain.md`                                                                                   |
-| CI/CD pipeline authoring, GitHub Actions workflows, Dependabot, GoReleaser           | `references/ci.md`                                                                                          |
+| Tests, fuzz tests, mocking, goroutine leak detection, benchmark authoring            | `references/testing.md`                                                                                     |
+| Toolchain selection (`go`/`toolchain`, `GOTOOLCHAIN`), tool inventory, tool selection, pinning, local linting configuration, local dev | `references/toolchain.md`                                                                                   |
+| Standard library first, third-party package evaluation, dependency selection, dependency hygiene | `references/packages.md`                                                                                    |
+| CI/CD workflow authoring, GitHub Actions, Dependabot, GoReleaser                     | `references/ci.md`                                                                                          |
 | Modernising Go code, new language features, stdlib upgrades                          | `references/modernize.md`                                                                                   |
 | Observability, structured logging, metrics, tracing                                  | `references/observability.md`                                                                               |
 | HTTP servers, ServeMux routing, middleware, timeouts, graceful shutdown              | `references/http-and-servers.md`                                                                            |
@@ -60,7 +61,7 @@ The session-start protocol is strictly delegated to `references/project-context.
 | Session-start version protocol, release context                                      | `references/project-context.md`                                                                             |
 | General Go question with no identifiable topic                                       | `references/naming.md` only                                                                                 |
 
-Load only what the task requires. Never pre-load all files. The first two rows are base rows; a topic row applies in addition to the base row for the same task, not instead of it.
+Load only what the task requires. Never pre-load all files. The first two rows are base rows; a topic row applies in addition to the base row for the same task, not instead of it. A task may match more than one topic row, and every matching row applies. For example, 'add tracing to an HTTP server' loads `references/http-and-servers.md` and `references/observability.md`. 'Configure database pooling' loads `references/database.md` and `references/configuration.md`.
 
 ## Rules that always apply
 
