@@ -45,7 +45,7 @@ CI does not check content accuracy, duplication, SKILL.md body length, naming, d
 
 ## Review
 
-Pull requests are reviewed against this project's own skill-assessment criteria before merge (trigger design, scope, inter-file overlap, routing, content quality). This can take a few days for anything beyond a small factual fix.
+Pull requests are reviewed for trigger design, scope, inter-file overlap, routing, and content quality before merge. This can take a few days for anything beyond a small factual fix.
 
 ## Documentation changes
 
