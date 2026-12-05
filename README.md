@@ -34,9 +34,9 @@ Requires Node.js with `npx`. The command installs from the repository's default 
 npx get-skill add balinomad/go-standards
 ```
 
-Requires Node.js with `npx`. The command installs the full skill folder, including references. It asks whether to install for the current project or for all projects. Add `-p` to install for the current project. Add `-g` to install for all projects. Add `-a` to target specific agents.
+Requires Node.js with `npx`. The command installs the full skill folder, including references. In a terminal, it asks whether to install for the current project or for all projects. In a non-interactive run, it detects the scope automatically. Use `-p` to install for the current project. Use `-g` to install for all projects. Use `-a` to target specific agents.
 
-`npx get-skill update go-standards` keeps the skill up to date from SkillMD.
+`npx get-skill update go-standards` re-fetches the skill from the source recorded by SkillMD.
 
 ### claude.ai
 
