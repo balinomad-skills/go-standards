@@ -33,7 +33,7 @@ This repository publishes one Agent Skill under `go-standards/`. A skill is vali
 - Do not use horizontal rules between sections.
 - Do not use bold text as a heading substitute.
 
-CI runs these mechanical checks on every pull request. You run one structural check locally and CI runs the other checks automatically.
+CI runs ShellCheck, the structural check, the link check, and the release tools check on every pull request. You can run the structural check locally before you push.
 
 | Check            | What it verifies                                                                                                | Failure meaning                                             |
 | ---------------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
@@ -93,4 +93,4 @@ Checklist for a new Go minor:
 bash scripts/structural-check.sh
 ```
 
-This runs the structural check described above. It checks `SKILL.md` frontmatter and, when `references/` exists, routing rows and cross-references. A single `SKILL.md` with no `references/` directory is valid. Fix whatever the check reports before opening the pull request. CI runs ShellCheck, the structural check, the link check, and the release-tools check on the pull request.
+This runs the structural check described above. It checks `SKILL.md` frontmatter and, when `references/` exists, routing rows and cross-references. A single `SKILL.md` with no `references/` directory is valid. Fix whatever the check reports before opening the pull request. CI runs ShellCheck, the structural check, the link check, and the release tools check on the pull request.

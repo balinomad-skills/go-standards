@@ -24,9 +24,9 @@ unzip go-standards.zip -d ~/.claude/skills
 npx skills add balinomad-skills/go-standards
 ```
 
-Requires Node.js with `npx`. The command installs from the repository's default branch, not from the release ZIP. It defaults to project scope. Add `-g` to install for all projects. Add `-a` to target specific agents.
+Requires Node.js 22.20.0 or newer (the current `skills` package minimum). The command installs from the repository, not from the release ZIP. It installs into the current project by default. Add `-g` to install for all projects, `-a <agent>` to target specific agents, and `-y` to skip prompts. See the [skills CLI reference](https://skills.sh/docs/cli) for source formats and all options.
 
-`npx skills update go-standards` keeps the skill up‑to‑date from the repository's default branch.
+`npx skills update go-standards` updates the installed skill from its tracked source.
 
 ### SkillMD
 
@@ -34,13 +34,13 @@ Requires Node.js with `npx`. The command installs from the repository's default 
 npx get-skill add balinomad/go-standards
 ```
 
-Requires Node.js with `npx`. The command installs the full skill folder, including references. In a terminal, it asks whether to install for the current project or for all projects. In a non-interactive run, it detects the scope automatically. Use `-p` to install for the current project. Use `-g` to install for all projects. Use `-a` to target specific agents.
+Requires Node.js 18 or newer (the SkillMD CLI minimum). The command installs the full skill folder, including references. In a terminal, it asks for the scope and the agents to link. Use `-p` for the current project, `-g` for all projects, and `-a <agent>` to target specific agents. Add `-y` to skip prompts; with `-y`, the CLI selects project scope in a project directory and global scope otherwise. See the [SkillMD CLI reference](https://skillmd.com/docs/cli) for all options and install locations.
 
-`npx get-skill update go-standards` re-fetches the skill from the source recorded by SkillMD.
+`npx get-skill update go-standards` re-fetches the skill from the source recorded in the SkillMD lock file.
 
 ### claude.ai
 
-Download `go-standards.zip` from the [latest release](https://github.com/balinomad-skills/go-standards/releases/latest), then upload it under Customize > Skills.
+Download `go-standards.zip` from the [latest release](https://github.com/balinomad-skills/go-standards/releases/latest). In claude.ai, open Customize > Skills, select the + button, choose + Create skill, then choose Upload a skill, and select the ZIP. Skills in claude.ai require code execution to be enabled.
 
 ### Other agents that read the Agent Skills format
 
@@ -48,7 +48,7 @@ Copy the `go-standards/` folder from the release ZIP or from the repository to w
 
 ### No file upload or skill support
 
-Download `go-standards.txt` from the [latest release](https://github.com/balinomad-skills/go-standards/releases/latest). It flattens this skill into one document for any chat-based LLM with no file-upload or skill-execution support, not only Claude.
+Download `go-standards.txt` from the [latest release](https://github.com/balinomad-skills/go-standards/releases/latest). It flattens this skill into one document for a chat-based LLM that has no file-upload or skill-execution support and can accept a document of this size.
 
 Paste the block below as the message itself, with the full contents of the downloaded `go-standards.txt` immediately after it, in the same message. The quoted block is a wrapper issued by you, not a copy of the embedded block.
 
