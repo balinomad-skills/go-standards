@@ -19,6 +19,7 @@ This repository publishes one Agent Skill under `go-standards/`. A skill is vali
 - Rules are stated imperatively ("Always...", "Never...") with a concrete example, a good and bad pair where practical. A rule with no measurable condition is not a rule: "write clean code" fails this, "keep cyclomatic complexity under 15" passes.
 - No content is duplicated between two reference files, or between the `SKILL.md` body and a reference file. If two files need the same rule, one owns it and the other cross-references it.
 - `go-standards/SKILL.md`'s `name:` field matches the folder it lives in, exactly. A mismatch breaks skill discovery silently, with nothing to point at when it happens.
+- `go-standards/SKILL.md` declares `license: MIT` at the top level, outside `metadata`. The generated repository ships an MIT license, and the manifest must agree with it.
 - `SKILL.md`'s `description:` states the trigger condition in its first sentence, and includes at least one explicit exclusion ("Does not apply to...").
 - `SKILL.md`'s body stays under 500 lines. Anything longer belongs in `references/`, loaded on demand, not in the file every session pays for whether it is needed or not.
 
