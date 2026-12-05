@@ -35,12 +35,12 @@ This repository publishes one Agent Skill under `go-standards/`. A skill is vali
 
 CI runs these mechanical checks on every pull request. You run one structural check locally and CI runs the other checks automatically.
 
-| Check            | What it verifies                                                                      | Failure meaning                                             |
-| ---------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| ShellCheck       | Shell syntax and common mistakes in `scripts/*.sh`.                                   | A copied script may fail at runtime or behave unexpectedly. |
-| Structural check | `SKILL.md` frontmatter, routing rows, and cross-references when `references/` exists. | The skill structure or its reference links are invalid.     |
-| Link check       | Markdown links across the repository.                                                 | A link points to a missing target.                          |
-| Release tools    | Builds the release assets, runs actionlint, and checks their structure.               | A release would publish a broken or incomplete artifact.    |
+| Check            | What it verifies                                                                                                | Failure meaning                                             |
+| ---------------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| ShellCheck       | Shell syntax and common mistakes in `scripts/*.sh`.                                                             | A copied script may fail at runtime or behave unexpectedly. |
+| Structural check | `SKILL.md` frontmatter, including `license: MIT`, routing rows, and cross-references when `references/` exists. | The skill structure or its reference links are invalid.     |
+| Link check       | Markdown links across the repository.                                                                           | A link points to a missing target.                          |
+| Release tools    | Builds the release assets, runs actionlint, and checks their structure.                                         | A release would publish a broken or incomplete artifact.    |
 
 CI does not check content accuracy, duplication, SKILL.md body length, naming, description rules, or Markdown style. Those are a human review step.
 
