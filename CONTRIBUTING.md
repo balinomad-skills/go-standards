@@ -72,7 +72,9 @@ This skill follows [Semantic Versioning](https://semver.org/). `metadata.version
 
 Record the version in `CHANGELOG.md` in the same pull request. The release tag and the `metadata.version` value must describe the same release.
 
-The repository scripts use a separate version in `scripts/SCRIPT-VERSION`. It is a single monotonic integer, independent of the skill version. Increment it by one when any file under `scripts/` changes.
+`scripts/SCRIPT-VERSION` is a managed file. Do not edit it in this repository.
+It is independent of the skill release version. A script that is local to this
+repository does not change the value.
 
 ## Tracking Go releases
 
