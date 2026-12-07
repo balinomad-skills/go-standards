@@ -22,6 +22,7 @@ jobs:
       - uses: ludeeus/action-shellcheck@2.0.0
         with:
           scandir: "./scripts"
+          version: v0.12.0
 
   structural-check:
     runs-on: ubuntu-latest
