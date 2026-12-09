@@ -4,7 +4,7 @@ These rules are permanent and topic-specific. They apply to every change to `go-
 
 Permanent process rules live in `docs/process.md`.
 
-## Target-specific audit checks
+## Content audit checks
 
 - For each audit, verify every Go version gate in the stated coverage baseline, not only the newest Go version.
 - For tool claims, verify the tool name, invocation form, and pin source against the tool inventory table in `references/toolchain.md`.
@@ -24,9 +24,9 @@ After each audit, update the skill version, `updated` date, and `go_reviewed` va
 
 Confirm during each audit:
 
+- Every metadata field this skill declares is accurate and current.
 - `go_reviewed` names a Go release that exists.
 - `go_reviewed` matches the release used for the review.
-- The `updated` date is correct.
 - The review date in the Scope section matches the official release date for `go_reviewed`.
 - The coverage baseline is accurate.
 
