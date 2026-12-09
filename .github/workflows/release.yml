@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
       - name: Build ZIP and single-page artifacts
         id: build_assets
@@ -31,7 +31,7 @@ jobs:
           bash scripts/single-page.sh --output-dir "${release_asset_dir}"
 
       - name: Attach artifacts to release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v3.0.5
         with:
           working_directory: ${{ steps.build_assets.outputs.release_asset_dir }}
           files: |

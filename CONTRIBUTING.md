@@ -45,6 +45,10 @@ CI runs ShellCheck, the structural check, the link check, and the release tools 
 
 CI does not check content accuracy, duplication, SKILL.md body length, naming, description rules, or Markdown style. Those are a human review step.
 
+## Workflow action pins
+
+Third-party GitHub Actions are pinned to full release tags, for example `actions/checkout@v7.0.1`. Do not use floating major tags or commit SHAs. Dependabot updates the pins monthly. `scripts/check-action-pins.sh` enforces this rule in CI.
+
 ## Review
 
 Pull requests are reviewed for trigger design, scope, inter-file overlap, routing, and content quality before merge. This can take a few days for anything beyond a small factual fix.
