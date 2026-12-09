@@ -31,7 +31,7 @@ Requires Node.js 22.20.0 or newer (the current `skills` package minimum). The co
 ### SkillMD
 
 ```bash
-npx get-skill add balinomad/go-standards
+npx get-skill add balinomad-skills/go-standards
 ```
 
 Requires Node.js 18 or newer (the SkillMD CLI minimum). The command installs the full skill folder, including references. In a terminal, it asks for the scope and the agents to link. Use `-p` for the current project, `-g` for all projects, and `-a <agent>` to target specific agents. Add `-y` to skip prompts; with `-y`, the CLI selects project scope in a project directory and global scope otherwise. See the [SkillMD CLI reference](https://skillmd.com/docs/cli) for all options and install locations.
