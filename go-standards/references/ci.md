@@ -23,7 +23,7 @@ Always check the GitHub Marketplace for the latest major version of each action 
 
 **Permissions:** Follow least-privilege per job. Set `permissions: read-all` at the top level and grant elevated permissions only where needed.
 
-**Pin every CI dependency.** Never use `latest`, `main`, or `master` for a tool, action, or container image reference. Pin every Go tool to an exact version through the `tool` directive or a versioned requirement. Pin every action to a stable major tag at minimum. An action-provided tool is an exception to the exact-version rule only when the action exposes no exact version input; in that case, the action tag is the pin source. Pin to a commit SHA when the repository's supply-chain policy requires it. Pin container images to an exact tag or digest. Floating refs allow supply-chain injection.
+Pin every CI dependency. Do not use `latest`, `main`, or `master` for a tool, action, or container image reference. Pin every Go tool to an exact version through the `tool` directive or a versioned requirement. Pin every action to a full release tag, for example `actions/checkout@v7.0.1`. Do not use a major version tag such as `@v4`. A full release tag is mutable. The owner can move `v7.0.1` to a different commit. For stricter security, pin to a full commit SHA with a comment showing the tag. Use the full version tag when human readability is preferred. An action-provided tool is an exception to the exact-version rule when the action exposes no exact version input. In that case, the action tag is the pin source. Pin container images to an exact tag or digest. Floating refs allow supply-chain injection.
 
 **fail-fast:** Set `fail-fast: false` on Go version matrices so a failure on one version does not cancel other jobs.
 
@@ -188,7 +188,7 @@ name: Release
 
 on:
   push:
-    tags: ["v*"]
+    tags: ["v[0-9]*"]
 
 permissions:
   contents: write # to create GitHub Releases
