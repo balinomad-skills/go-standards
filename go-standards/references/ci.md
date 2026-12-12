@@ -60,9 +60,9 @@ jobs:
         go: ["1.26", "1.27"]
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: ${{ matrix.go }}
           cache: true
@@ -74,7 +74,7 @@ jobs:
         run: go test -race -shuffle=on -coverprofile=coverage.out ./...
 
       - name: Upload coverage
-        uses: codecov/codecov-action@v7
+        uses: codecov/codecov-action@v7.1.1
         with:
           files: coverage.out
 ```
@@ -106,9 +106,9 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version-file: go.mod
           cache: false # golangci-lint manages its own cache
@@ -139,8 +139,8 @@ jobs:
   govulncheck:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version-file: go.mod
       - run: go tool govulncheck ./...
@@ -148,7 +148,7 @@ jobs:
   codeql:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: github/codeql-action/init@v4
         with:
           languages: go
@@ -197,15 +197,15 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0 # GoReleaser needs full history for changelog
 
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version-file: go.mod
 
-      - uses: goreleaser/goreleaser-action@v7
+      - uses: goreleaser/goreleaser-action@v7.3.0
         with:
           version: v2.20.3
           args: release --clean
@@ -224,6 +224,6 @@ For a library with no binaries, `gh release create` is sufficient. Use GoRelease
 | Caching integration test results    | Use `-count=1` to disable caching                                                           |
 | `go mod tidy` not checked           | Add tidy + `git diff --exit-code` step                                                      |
 | `fail-fast: true` on version matrix | One version failing should not cancel other jobs                                            |
-| Floating action refs (`@master`)    | Pin to stable major version (`@v7`)                                                         |
+| Floating action refs (`@master`)    | Pin to a full release tag (e.g., `actions/checkout@v7.0.1`)                                                              |
 | No `permissions` block              | Set least-privilege per job; do not rely on repo default                                    |
 | Ignoring `govulncheck` findings     | Fix the vulnerability or document an accepted risk. `govulncheck` does not honor `//nolint` |
