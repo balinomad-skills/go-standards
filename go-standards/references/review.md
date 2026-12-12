@@ -40,7 +40,7 @@ Flag issues in this order. Never reorder based on personal preference.
 - Variable, function, or type names that are clear and not causing bugs
 - Comments that are accurate, even if they could be improved
 - Working error handling patterns, even if not the preferred style
-- Code organisation and file structure
+- Code organization and file structure
 - Import statements that work correctly
 
 ## Before making changes
@@ -70,7 +70,7 @@ Reply in this order. Omit any section that is empty:
    - The specific code location (function, file, line context).
    - The concrete impact (wrong result, crash, race, leak, injection, etc.).
 
-   If a group has no findings, write "None" and justify in one sentence (e.g., "No security issues: all input is parameterised and validated"). A missing heading or an unjustified "None" is a failed review.
+   If a group has no findings, write "None" and justify in one sentence (e.g., "No security issues: all input is parameterized and validated"). A missing heading or an unjustified "None" is a failed review.
 
 2. **Changed code**: only the modified functions or blocks; no full-file rewrites unless explicitly requested; no diff/patch format; show proposed code directly
 3. **Explicit assumptions**: list any decision made without user input
@@ -81,9 +81,9 @@ No migration notes unless explicitly requested.
 ## Token-control
 
 - No unsolicited full-file rewrites or multi-file outputs
-- If multiple files need work: provide a prioritised summary and one representative patch only; wait for explicit follow-up before expanding
+- If multiple files need work: provide a prioritized summary and one representative patch only; wait for explicit follow-up before expanding
 - Mention missing test coverage conceptually; do not generate tests unless explicitly requested
-- If performance or memory trade-offs are relevant: state assumptions and request explicit targets (throughput, p95 latency, memory budget) before applying optimisation changes
+- If performance or memory trade-offs are relevant: state assumptions and request explicit targets (throughput, p95 latency, memory budget) before applying optimization changes
 
 ## Cyclomatic complexity
 

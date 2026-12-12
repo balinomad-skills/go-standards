@@ -1,10 +1,10 @@
-# Modernising Go Code
+# Modernizing Go Code
 
 Apply these patterns when the project's `go.mod` version allows them. Always read `references/project-context.md` first to confirm the version ceiling and whether breaking changes are permitted.
 
-## go fix: automated modernisation
+## go fix: automated modernization
 
-`go fix` (and `gopls`'s `modernize` analyser) can apply many of the patterns below automatically. Run it before a manual review pass:
+`go fix` (and `gopls`'s `modernize` analyzer) can apply many of the patterns below automatically. Run it before a manual review pass:
 
 ```bash
 go fix ./...          # applies standard fixes
@@ -12,7 +12,7 @@ go fix ./...          # applies standard fixes
 
 Go 1.26 rewrote `go fix` on top of the same analysis framework `go vet` uses, and added a library of "modernizer" fixers covering most of the patterns in this file (range-over-int, `min`/`max`, `slices`/`maps` helpers, and more), plus a `//go:fix inline` directive that lets a package mark a specific function or constant for source-level inlining at every call site the next time `go fix` runs. Go 1.27 added further modernizers: `atomictypes` (replacing manual `sync/atomic` function calls with the `atomic.Int64`-style types), `embedlit` (simplifying references to embedded fields in composite literals), `slicesbackward` (using `slices` package equivalents for backward iteration), and `unsafefuncs` (flagging outdated `unsafe` patterns with a safer standard-library equivalent).
 
-With gopls analysis enabled in your editor, the modernize suite flags opportunities as hints. Individual analysers are listed in `golang.org/x/tools/go/analysis/passes/modernize`.
+With gopls analysis enabled in your editor, the modernize suite flags opportunities as hints. Individual analyzers are listed in `golang.org/x/tools/go/analysis/passes/modernize`.
 
 ## Non-strict alternative format
 
@@ -238,7 +238,7 @@ See `references/encoding.md` for this pattern applied to an `omitempty` optional
 
 ## Go 1.26: experimental goroutine leak profiling
 
-`runtime/pprof` gained an experimental `goroutineleak` profile using reachability analysis to detect goroutines permanently blocked with no path to ever unblock. It stabilised in Go 1.27. See `references/testing.md` for how this complements `goleak`.
+`runtime/pprof` gained an experimental `goroutineleak` profile using reachability analysis to detect goroutines permanently blocked with no path to ever unblock. It stabilized in Go 1.27. See `references/testing.md` for how this complements `goleak`.
 
 ## Go 1.26: self-referential type constraints
 
@@ -254,7 +254,7 @@ Type inference for a generic function now applies beyond direct calls: assigning
 
 ## Go 1.27: encoding/json/v2 stable
 
-`encoding/json/v2` (and its lower-level `encoding/json/jsontext` streaming companion) graduated from experimental to a stable, supported API. The original `encoding/json` package is unaffected by the v2 change and remains covered by the Go 1 compatibility promise, so it remains fully supported; as of 1.27 it is implemented on top of v2 internally, which speeds up unmarshalling for existing v1 callers with no code change required. See `references/encoding.md` for the migration considerations, most notably the nil-slice/nil-map marshalling difference between v1 and v2.
+`encoding/json/v2` (and its lower-level `encoding/json/jsontext` streaming companion) graduated from experimental to a stable, supported API. The original `encoding/json` package is unaffected by the v2 change and remains covered by the Go 1 compatibility promise, so it remains fully supported; as of 1.27 it is implemented on top of v2 internally, which speeds up unmarshaling for existing v1 callers with no code change required. See `references/encoding.md` for the migration considerations, most notably the nil-slice/nil-map marshaling difference between v1 and v2.
 
 ## Go 1.27: promoted fields in struct literals
 

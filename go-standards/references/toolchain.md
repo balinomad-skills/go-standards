@@ -12,7 +12,7 @@
 | `go vet`        | all   | Static correctness checks        | Minimum static analysis before every commit   | `go vet ./...`   | `toolchain` directive | 1.21       |
 | `go mod tidy`   | all   | Keep `go.mod` and `go.sum` clean | After any dependency change                   | `go mod tidy`    | `toolchain` directive | 1.21       |
 | `go mod vendor` | all   | Vendor dependencies              | Reproducible or airgapped builds              | `go mod vendor`  | `toolchain` directive | 1.21       |
-| `go fix`        | all   | Apply standard modernizers       | After a toolchain upgrade (see Modernisation) | `go fix ./...`   | `toolchain` directive | 1.26       |
+| `go fix`        | all   | Apply standard modernizers       | After a toolchain upgrade (see Modernization) | `go fix ./...`   | `toolchain` directive | 1.26       |
 
 Vendor dependencies when the build must be reproducible or airgapped. Commit `vendor/` and build with `go build -mod=vendor ./...`.
 
@@ -54,7 +54,7 @@ For reproducible builds, use `go build -trimpath -buildvcs=false -ldflags '-s -w
 
 | Tool            | Scope | Purpose                 | Use when                                    | Invocation                          | Pin                   | Minimum Go |
 | --------------- | ----- | ----------------------- | ------------------------------------------- | ----------------------------------- | --------------------- | ---------- |
-| `go tool pprof` | local | CPU and memory profiles | Profile before optimising (see Performance) | `go tool pprof cpu.prof`            | `toolchain` directive | 1.21       |
+| `go tool pprof` | local | CPU and memory profiles | Profile before optimizing (see Performance) | `go tool pprof cpu.prof`            | `toolchain` directive | 1.21       |
 | `benchstat`     | local | Compare benchmark runs  | Statistical comparison (see Performance)    | `go tool benchstat old.txt new.txt` | `tool` directive      | 1.24       |
 
 ### Release
@@ -144,7 +144,7 @@ When adopting linting on a large legacy codebase, split the work across independ
 - Style/formatting: `gofumpt`, `goimports`, `revive`
 - Code quality: `gocritic`, `ineffassign`, `shadow`
 
-## Modernisation
+## Modernization
 
 Run `go fix ./...` after a toolchain upgrade on Go 1.26+. It applies the standard modernizers and any `//go:fix inline` directives. Review the diff; `go fix` is not a substitute for tests.
 

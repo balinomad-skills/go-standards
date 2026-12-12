@@ -20,7 +20,7 @@ type Storage interface {
 }
 ```
 
-**Define interfaces at the consumer, not the implementer.** The package that needs the behaviour owns the interface. The package that provides the behaviour exports a concrete type.
+**Define interfaces at the consumer, not the implementer.** The package that needs the behavior owns the interface. The package that provides the behavior exports a concrete type.
 
 ```go
 // GOOD: handler package defines what it needs
@@ -36,7 +36,7 @@ package store
 type Store interface { ... }
 ```
 
-**Compose small interfaces into larger ones** when a function genuinely needs multiple behaviours:
+**Compose small interfaces into larger ones** when a function genuinely needs multiple behaviors:
 
 ```go
 type ReadWriter interface {
@@ -69,7 +69,7 @@ type ReadWriter struct {
 
 This gives composition an ergonomic surface similar to inheritance, a "has-a" relationship that reads almost like "is-a", without an actual subtyping relationship: `ReadWriter` does not satisfy any interface `Reader` implements unless `ReadWriter` itself is asserted against it directly, which it will be, since the promoted method exists on `ReadWriter` too.
 
-Use embedding when the outer type genuinely wants to expose the embedded type's entire method set as part of its own API, most commonly to satisfy an interface (embedding `io.Reader` and `io.Writer` to satisfy `io.ReadWriter`) or to extend a type with additional methods while keeping the original behaviour available unchanged. Prefer a named field over embedding when the outer type should only use the inner type internally, without committing to re-exporting every one of its methods: embedding is not merely a shorter way to write `s.inner.Method()` as `s.Method()`, it is a promise that the inner type's full method set, including anything added to it later, becomes part of the outer type's public API. See `references/pitfalls.md` for the ambiguous-selector failure mode that arises when two embedded types define a method of the same name.
+Use embedding when the outer type genuinely wants to expose the embedded type's entire method set as part of its own API, most commonly to satisfy an interface (embedding `io.Reader` and `io.Writer` to satisfy `io.ReadWriter`) or to extend a type with additional methods while keeping the original behavior available unchanged. Prefer a named field over embedding when the outer type should only use the inner type internally, without committing to re-exporting every one of its methods: embedding is not merely a shorter way to write `s.inner.Method()` as `s.Method()`, it is a promise that the inner type's full method set, including anything added to it later, becomes part of the outer type's public API. See `references/pitfalls.md` for the ambiguous-selector failure mode that arises when two embedded types define a method of the same name.
 
 ## Compile-time interface verification
 
@@ -133,7 +133,7 @@ s := NewServer(":8080", WithTimeout(10*time.Second), WithLogger(myLogger))
 
 - All fields are required (no defaults needed)
 - The configuration is complex enough to benefit from field names at the call site
-- The config is passed around, stored, or serialised
+- The config is passed around, stored, or serialized
 
 ```go
 // Config struct: good when all fields are required and named clarity helps

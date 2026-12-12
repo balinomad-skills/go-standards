@@ -123,7 +123,7 @@ requestsTotal.WithLabelValues(r.Method, r.URL.Path, strconv.Itoa(statusCode)).In
 
 Use `go.opentelemetry.io/otel` for distributed tracing. OpenTelemetry is the vendor-neutral standard; it exports to Jaeger, Datadog, Honeycomb, and others.
 
-### Initialise the tracer
+### Initialize the tracer
 
 ```go
 import (

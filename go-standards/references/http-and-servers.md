@@ -127,11 +127,11 @@ func main() {
 }
 ```
 
-`Shutdown` stops accepting new connections, waits for active handlers to finish, and returns when they do or when the passed context is cancelled, whichever comes first. It never interrupts a handler mid-flight; a handler with no internal timeout can still block shutdown for its full duration, so long-running handlers must themselves respect `r.Context()` cancellation.
+`Shutdown` stops accepting new connections, waits for active handlers to finish, and returns when they do or when the passed context is canceled, whichever comes first. It never interrupts a handler mid-flight; a handler with no internal timeout can still block shutdown for its full duration, so long-running handlers must themselves respect `r.Context()` cancellation.
 
 ## Context Propagation
 
-`r.Context()` is cancelled automatically when the client disconnects or, on the server side, when the ServeMux-registered handler returns. Pass it through to every downstream call, database query, and outbound HTTP request the handler makes, so that work stops when nobody is still waiting for it.
+`r.Context()` is canceled automatically when the client disconnects or, on the server side, when the ServeMux-registered handler returns. Pass it through to every downstream call, database query, and outbound HTTP request the handler makes, so that work stops when nobody is still waiting for it.
 
 ```go
 func getUser(w http.ResponseWriter, r *http.Request) {
@@ -146,7 +146,7 @@ func getUser(w http.ResponseWriter, r *http.Request) {
 
 ## Recent net/http additions
 
-- Go 1.25: `http.CrossOriginProtection` for CSRF defence.
+- Go 1.25: `http.CrossOriginProtection` for CSRF defense.
 - Go 1.26: `HTTP2Config.StrictMaxConcurrentRequests` and `Transport.NewClientConn`.
 - Go 1.27: `Server.MaxHeaderValueCount`, HTTP/2 priority control with `Server.DisableClientPriority`, ALPN on user-provided connections, and `httptest.NewTestServer` for tests inside a `testing/synctest` bubble.
 

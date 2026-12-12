@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - A tool inventory in the toolchain reference covering build, formatting, linting, security, testing, performance, and release tools, with pin sources and minimum Go versions.
 - Security guidance on unsafe `filepath.Join` use for untrusted paths, with `os.Root` as the Go 1.24+ confinement mechanism.
 - Install instructions for skills.sh and SkillMD.
-- A non-strict alternative format for modernisation guidance.
+- A non-strict alternative format for modernization guidance.
 - Top-level MIT license metadata and a structural check that enforces it.
 - Independent script versioning in `scripts/SCRIPT-VERSION`.
 

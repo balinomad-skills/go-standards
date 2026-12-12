@@ -9,7 +9,7 @@ This repository publishes one Agent Skill under `go-standards/`. A skill is vali
 - **A wrong or outdated claim**: open an issue first if you are not certain of the fix, a pull request directly if you are. Cite a source (a release note, official documentation) for anything version-specific.
 - **Missing coverage**: open an issue describing the gap before writing the content, so the scope can be agreed before the work is done.
 - **Style or formatting only**: fine to submit directly.
-- Do not assert a tool behaviour or a rule effect without a citation, an executed check, or a direct artifact.
+- Do not assert a tool behavior or a rule effect without a citation, an executed check, or a direct artifact.
 - Do not include credentials, tokens, personal paths, or private project data in issues, pull requests, tests, or commits.
 
 ## Structural rules this project holds itself to
@@ -70,8 +70,8 @@ These files are not part of the published skill.
 
 This skill follows [Semantic Versioning](https://semver.org/). `metadata.version` in `go-standards/SKILL.md` holds the bare version, for example `1.0.0`, with no `v` prefix. Release tags add the prefix, for example `v1.0.0`.
 
-- **MAJOR**: guidance that users depend on is removed or reversed, or the routing and always-on behaviour changes in a way that invalidates results produced under the previous version.
-- **MINOR**: new guidance, a new reference file, or new task coverage is added without invalidating existing behaviour.
+- **MAJOR**: guidance that users depend on is removed or reversed, or the routing and always-on behavior changes in a way that invalidates results produced under the previous version.
+- **MINOR**: new guidance, a new reference file, or new task coverage is added without invalidating existing behavior.
 - **PATCH**: a correction that does not change what the skill tells a model to do, such as a typo, a broken link, or a factually wrong claim.
 
 Record the version in `CHANGELOG.md` in the same pull request. The release tag and the `metadata.version` value must describe the same release.
@@ -82,7 +82,7 @@ repository does not change the value.
 
 ## Tracking Go releases
 
-This skill follows Go's release cadence. Update the skill after each `goX.Y.0` release, expected in February and August. Patch releases do not require a skill release unless they change documented behaviour or security guidance.
+This skill follows Go's release cadence. Update the skill after each `goX.Y.0` release, expected in February and August. Patch releases do not require a skill release unless they change documented behavior or security guidance.
 
 Checklist for a new Go minor:
 

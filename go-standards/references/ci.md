@@ -81,8 +81,8 @@ jobs:
 
 **Key test flags:**
 
-- `-race`: catches data races (undefined behaviour in Go, mandatory)
-- `-shuffle=on`: randomises execution order to expose order-dependent tests
+- `-race`: catches data races (undefined behavior in Go, mandatory)
+- `-shuffle=on`: randomizes execution order to expose order-dependent tests
 - `-coverprofile`: generates coverage data for upload
 
 For integration tests, use `-count=1` (disables caching) and separate them with a build tag:
@@ -220,7 +220,7 @@ For a library with no binaries, `gh release create` is sufficient. Use GoRelease
 | Mistake                             | Fix                                                                                         |
 | ----------------------------------- | ------------------------------------------------------------------------------------------- |
 | Missing `-race` in tests            | Always use `go test -race`                                                                  |
-| No `-shuffle=on`                    | Randomise order to catch inter-test dependencies                                            |
+| No `-shuffle=on`                    | Randomize order to catch inter-test dependencies                                            |
 | Caching integration test results    | Use `-count=1` to disable caching                                                           |
 | `go mod tidy` not checked           | Add tidy + `git diff --exit-code` step                                                      |
 | `fail-fast: true` on version matrix | One version failing should not cancel other jobs                                            |

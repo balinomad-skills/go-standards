@@ -29,7 +29,7 @@ Set `MaxIdleConns` equal to `MaxOpenConns` in most services; a pool that constan
 
 ## Context-Aware Queries
 
-Always use the `Context` variant (`QueryContext`, `ExecContext`, `PrepareContext`, `QueryRowContext`), never the bare `Query`/`Exec`, in any code path that has a request-scoped or otherwise cancellable context available. The bare methods are `...Context(context.Background(), ...)` in disguise: a slow query outlives a client that has already disconnected, holding a pool connection and database-side resources for no one.
+Always use the `Context` variant (`QueryContext`, `ExecContext`, `PrepareContext`, `QueryRowContext`), never the bare `Query`/`Exec`, in any code path that has a request-scoped or otherwise cancelable context available. The bare methods are `...Context(context.Background(), ...)` in disguise: a slow query outlives a client that has already disconnected, holding a pool connection and database-side resources for no one.
 
 ```go
 func (s *Store) GetUser(ctx context.Context, id int) (*User, error) {

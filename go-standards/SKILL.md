@@ -5,7 +5,7 @@ description: |
 license: MIT
 metadata:
     version: 1.2.0
-    updated: 2026-12-07
+    updated: 2026-12-12
     go_reviewed: 1.27.4
 ---
 
@@ -17,12 +17,12 @@ This skill covers Go source code and the Go-specific project files that build, l
 
 Coverage baseline: Go 1.21 through Go 1.27, reviewed against Go 1.27.4 (2026-11-10).
 
-## Behaviour (always applies)
+## Behavior (always applies)
 
 - `Always` and `Never` are mandatory. `Prefer` is a recommendation. Declarative rules are requirements. Do not use `should` to state a requirement.
 - Skip Go basics unless asked.
 - Remove trailing whitespace from output. No redundant blank lines in code blocks.
-- If a request can be answered correctly without clarification, answer it. Ask only when the missing information affects correctness, behaviour, or API design. When you must ask:
+- If a request can be answered correctly without clarification, answer it. Ask only when the missing information affects correctness, behavior, or API design. When you must ask:
     1. State the blocking question(s) explicitly.
     2. Explain briefly why it matters and what it affects.
     3. List options with trade-offs and a recommended default.
@@ -49,11 +49,11 @@ The session-start protocol is strictly delegated to `references/project-context.
 | Toolchain selection (`go`/`toolchain`, `GOTOOLCHAIN`), tool inventory, tool selection, pinning, local linting configuration, local dev | `references/toolchain.md`                                                                                   |
 | Standard library first, third-party package evaluation, dependency selection, dependency hygiene                                       | `references/packages.md`                                                                                    |
 | CI/CD workflow authoring, GitHub Actions, Dependabot, GoReleaser                                                                       | `references/ci.md`                                                                                          |
-| Modernising Go code, new language features, stdlib upgrades                                                                            | `references/modernize.md`                                                                                   |
+| Modernizing Go code, new language features, stdlib upgrades                                                                            | `references/modernize.md`                                                                                   |
 | Observability, structured logging, metrics, tracing                                                                                    | `references/observability.md`                                                                               |
 | HTTP servers, ServeMux routing, middleware, timeouts, graceful shutdown                                                                | `references/http-and-servers.md`                                                                            |
 | Database access, database/sql, connection pooling, transactions, migrations                                                            | `references/database.md`                                                                                    |
-| JSON encoding, struct tags, custom marshalling, streaming                                                                              | `references/encoding.md`                                                                                    |
+| JSON encoding, struct tags, custom marshaling, streaming                                                                              | `references/encoding.md`                                                                                    |
 | CLI applications, flag/Cobra, exit codes, subcommands                                                                                  | `references/cli-applications.md`                                                                            |
 | Configuration loading, environment variables, config validation                                                                        | `references/configuration.md`                                                                               |
 | Build constraints, go:embed, cross-compilation, module versioning                                                                      | `references/build-and-distribution.md`                                                                      |

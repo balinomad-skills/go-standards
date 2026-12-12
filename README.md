@@ -71,11 +71,11 @@ An always-on standard for Go code, from a single function to a released service.
 - Testing: benchmarks, fuzz tests, mocking, and goroutine leak detection
 - Tooling: linting configuration and local development setup
 - CI/CD: GitHub Actions, Dependabot, and GoReleaser
-- Modernisation: new language features and standard-library upgrades
+- Modernization: new language features and standard-library upgrades
 - Observability: structured logging, metrics, and tracing
 - HTTP servers: routing, middleware, timeouts, and graceful shutdown
 - Database access: connection pooling, transactions, and migrations
-- JSON encoding: struct tags, custom marshalling, and streaming
+- JSON encoding: struct tags, custom marshaling, and streaming
 - CLI applications: flag and Cobra, exit codes, and subcommands
 - Configuration: environment variables and validation
 - Build and distribution: build constraints, go:embed, cross-compilation, and module versioning

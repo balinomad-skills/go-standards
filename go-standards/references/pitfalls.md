@@ -1,6 +1,6 @@
 # Common Pitfalls
 
-Patterns that are syntactically valid Go but behaviourally wrong. Flag these during review; never introduce them in new code.
+Patterns that are syntactically valid Go but behaviorally wrong. Flag these during review; never introduce them in new code.
 
 ## Nil interface trap
 
@@ -65,7 +65,7 @@ func process(c Cache) { c.mu.Lock() ... }  // c is a copy
 func process(c *Cache) { c.mu.Lock() ... }
 ```
 
-`go vet` catches this with the `copylocks` analyser.
+`go vet` catches this with the `copylocks` analyzer.
 
 ## defer in a loop
 
@@ -214,7 +214,7 @@ Always validate ranges before narrowing conversions in production code, especial
 Reading from a nil map is safe (returns the zero value). Writing to a nil map panics at runtime.
 
 ```go
-// GOOD: always initialise maps before writing
+// GOOD: always initialize maps before writing
 users := map[string]int{}          // empty, not nil
 counts := make(map[string]int)     // same
 
@@ -233,7 +233,7 @@ m := make(map[string]int, len(items))  // avoids repeated rehashing
 
 See `references/encoding.md` for how v1 and v2 marshal nil slices and nil maps.
 
-**Rule:** initialise slices that will be returned to callers, especially in API response types. Use `var s []T` only when `nil` is a meaningful sentinel (e.g., "field was not set").
+**Rule:** initialize slices that will be returned to callers, especially in API response types. Use `var s []T` only when `nil` is a meaningful sentinel (e.g., "field was not set").
 
 ```go
 type Response struct {
@@ -327,7 +327,7 @@ Wrap the value, or use `errors.As` with a `**ParseError` target when the pointer
 `init()` functions run before `main`, in import order, and cannot be tested directly or return errors. They are appropriate only for:
 
 - Registering codecs, drivers, or plugins (e.g., `database/sql` drivers)
-- Initialising truly static, infallible state
+- Initializing truly static, infallible state
 
 Never use `init()` to:
 

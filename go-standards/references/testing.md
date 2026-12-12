@@ -44,7 +44,7 @@ func TestAdd(t *testing.T) {
 
 ## Testing non-exported logic
 
-Prefer using exported functions to test non-exported logic where practical. When internal behaviour cannot be reached through the public API, use the same-package test file (`package foo`, not `package foo_test`):
+Prefer using exported functions to test non-exported logic where practical. When internal behavior cannot be reached through the public API, use the same-package test file (`package foo`, not `package foo_test`):
 
 ```go
 // exported_test.go: package foo_test (black-box, preferred for exported API)
@@ -99,7 +99,7 @@ func TestHandler_UserNotFound(t *testing.T) {
 }
 ```
 
-A func-field-per-method fake like this needs no code generation and lets each test override only the behaviour it cares about. Reach for a generated mock (`go.uber.org/mock`, the maintained successor to `golang/mock`) once an interface has enough methods that hand-writing a fresh fake per test case becomes repetitive, or when call-count and call-order assertions matter more than return-value stubbing. `testify/mock` is a common alternative with a more assertion-style API.
+A func-field-per-method fake like this needs no code generation and lets each test override only the behavior it cares about. Reach for a generated mock (`go.uber.org/mock`, the maintained successor to `golang/mock`) once an interface has enough methods that hand-writing a fresh fake per test case becomes repetitive, or when call-count and call-order assertions matter more than return-value stubbing. `testify/mock` is a common alternative with a more assertion-style API.
 
 Never mock a concrete struct type directly. If a test needs to replace a concrete dependency, extract an interface for it first, owned by the consuming package, not the implementing one (see `references/interfaces.md`).
 
@@ -215,9 +215,9 @@ go test -race -shuffle=on -coverprofile=cov.out ./...
 go tool cover -html=cov.out
 ```
 
-The `-shuffle=on` flag randomises test execution order within each package. This catches tests that pass only because of execution order: a common source of intermittent failures in CI. Always use it in CI alongside `-race`.
+The `-shuffle=on` flag randomizes test execution order within each package. This catches tests that pass only because of execution order: a common source of intermittent failures in CI. Always use it in CI alongside `-race`.
 
-100% coverage is not the goal. Cover behaviour, error paths, and edge cases. Missing coverage: summarise conceptually; do not generate tests unless explicitly requested.
+100% coverage is not the goal. Cover behavior, error paths, and edge cases. Missing coverage: summarize conceptually; do not generate tests unless explicitly requested.
 
 ## Goroutine leak detection
 
@@ -301,12 +301,12 @@ The `-count=1` flag disables test result caching. Always use it for integration 
 
 ## t.Context (Go 1.24+)
 
-Go 1.24 adds `t.Context()`, which returns a context cancelled when the test completes (including on `t.Fatal`). Prefer it over manual context setup for test helpers:
+Go 1.24 adds `t.Context()`, which returns a context canceled when the test completes (including on `t.Fatal`). Prefer it over manual context setup for test helpers:
 
 ```go
 // Go 1.24+
 func TestWithContext(t *testing.T) {
-    ctx := t.Context()  // cancelled when test ends
+    ctx := t.Context()  // canceled when test ends
     resp, err := client.Fetch(ctx, url)
     // ...
 }
@@ -331,4 +331,4 @@ func TestSeal(t *testing.T) {
 }
 ```
 
-It affects the whole process, so it cannot be used in parallel tests or tests with parallel ancestors. The way cryptographic algorithms consume randomness is not specified and may change, so assert on behaviour rather than on exact ciphertext.
+It affects the whole process, so it cannot be used in parallel tests or tests with parallel ancestors. The way cryptographic algorithms consume randomness is not specified and may change, so assert on behavior rather than on exact ciphertext.

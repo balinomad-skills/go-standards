@@ -74,7 +74,7 @@ User may override any axis at this point or at any time during the session.
 
 ## PART 2: CONTINUOUS OPERATIONAL RULES
 
-### Rule 1: Go version mode behaviour
+### Rule 1: Go version mode behavior
 
 **Strict**: stay within the declared version. No suggestions requiring a higher version. Use when the deployment environment locks the version.
 

@@ -1,8 +1,8 @@
 # Performance
 
-## Profile before optimising
+## Profile before optimizing
 
-Never optimise without data. Use `pprof` to identify the actual bottleneck:
+Never optimize without data. Use `pprof` to identify the actual bottleneck:
 
 ```go
 import _ "net/http/pprof"  // register handlers on /debug/pprof/
@@ -15,11 +15,11 @@ go test -bench=. -cpuprofile=cpu.prof -memprofile=mem.prof ./...
 go tool pprof cpu.prof
 ```
 
-State your performance targets (throughput, p95 latency, memory budget) before applying optimisations. Don't change working code to be "faster" without a measured baseline.
+State your performance targets (throughput, p95 latency, memory budget) before applying optimizations. Don't change working code to be "faster" without a measured baseline.
 
 ## Struct field alignment
 
-Order struct fields from largest to smallest type to minimise padding. The compiler inserts padding to satisfy alignment requirements: wrong ordering wastes memory, especially in large slices of structs.
+Order struct fields from largest to smallest type to minimize padding. The compiler inserts padding to satisfy alignment requirements: wrong ordering wastes memory, especially in large slices of structs.
 
 ```go
 // BAD: 24 bytes due to padding
@@ -144,7 +144,7 @@ Or set it explicitly in `main`:
 runtime.GOMAXPROCS(containerCPULimit)
 ```
 
-Confirm the actual Go toolchain version in use (`references/project-context.md`) before deciding which of these two paths applies; do not assume 1.25+ behaviour is active just because the code targets a recent language version in `go.mod`, since `go.mod`'s `go` directive sets a language-feature floor, not the exact toolchain used to build the running binary.
+Confirm the actual Go toolchain version in use (`references/project-context.md`) before deciding which of these two paths applies; do not assume 1.25+ behavior is active just because the code targets a recent language version in `go.mod`, since `go.mod`'s `go` directive sets a language-feature floor, not the exact toolchain used to build the running binary.
 
 ## Runtime defaults
 

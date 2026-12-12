@@ -216,7 +216,7 @@ func processAll(ctx context.Context, jobs []Job, workers int) error {
 }
 ```
 
-The producer goroutine is itself part of the `errgroup`, and it selects on `ctx.Done()` while sending, so a failure in any worker cancels `ctx`, which then stops the producer from blocking forever on a send that no worker will ever receive. Choose `workers` deliberately: bound it by the actual downstream constraint (available database connections, target CPU utilisation, an upstream rate limit), not by a round number picked without justification.
+The producer goroutine is itself part of the `errgroup`, and it selects on `ctx.Done()` while sending, so a failure in any worker cancels `ctx`, which then stops the producer from blocking forever on a send that no worker will ever receive. Choose `workers` deliberately: bound it by the actual downstream constraint (available database connections, target CPU utilization, an upstream rate limit), not by a round number picked without justification.
 
 ## select
 
@@ -236,7 +236,7 @@ Avoid `time.Sleep` for polling: use `time.Ticker` or `time.After` in a select.
 ## sync.Once and sync/atomic
 
 ```go
-// sync.Once: lazy initialisation
+// sync.Once: lazy initialization
 var (
     instance *Service
     once     sync.Once
@@ -258,9 +258,9 @@ See `references/security.md` for zeroing long-lived secrets.
 
 ## The Go memory model, briefly
 
-Two goroutines accessing the same variable with no synchronisation between them, no mutex, no channel operation, no atomic operation, have no guaranteed ordering for that access, even when the surrounding code reads as if it executes top to bottom. The compiler and the CPU are both free to reorder unsynchronised memory operations as long as a single goroutine's own observable behaviour is unaffected; nothing in the language guarantees another goroutine sees writes in the order they were issued.
+Two goroutines accessing the same variable with no synchronization between them, no mutex, no channel operation, no atomic operation, have no guaranteed ordering for that access, even when the surrounding code reads as if it executes top to bottom. The compiler and the CPU are both free to reorder unsynchronized memory operations as long as a single goroutine's own observable behavior is unaffected; nothing in the language guarantees another goroutine sees writes in the order they were issued.
 
-This is why a data race is undefined behaviour in Go, not merely "occasionally reads a slightly stale value." An unsynchronised read racing with a write can, in principle, observe a torn value, a value that was never actually written, or cause the compiler to eliminate a load or store entirely under the assumption that no concurrent modification exists. A `sync.Mutex`, a channel send/receive pair, or a `sync/atomic` operation each establish a happens-before edge; without one, there is no ordering guarantee to reason about at all.
+This is why a data race is undefined behavior in Go, not merely "occasionally reads a slightly stale value." An unsynchronized read racing with a write can, in principle, observe a torn value, a value that was never actually written, or cause the compiler to eliminate a load or store entirely under the assumption that no concurrent modification exists. A `sync.Mutex`, a channel send/receive pair, or a `sync/atomic` operation each establish a happens-before edge; without one, there is no ordering guarantee to reason about at all.
 
 ## Race detector
 

@@ -2,18 +2,18 @@
 
 ## SQL injection
 
-Never construct SQL queries by string concatenation with user input. Always use parameterised queries:
+Never construct SQL queries by string concatenation with user input. Always use parameterized queries:
 
 ```go
 // BAD: SQL injection vulnerability
 query := "SELECT * FROM users WHERE name = '" + name + "'"
 rows, err := db.Query(query)
 
-// GOOD: parameterised
+// GOOD: parameterized
 rows, err := db.QueryContext(ctx, "SELECT * FROM users WHERE name = $1", name)
 ```
 
-This applies to all query builders. If using a query builder, verify it produces parameterised queries, not interpolated strings.
+This applies to all query builders. If using a query builder, verify it produces parameterized queries, not interpolated strings.
 
 ## Cryptographic randomness
 
@@ -84,7 +84,7 @@ GOFIPS140=latest go build ./...
 
 ## Path traversal
 
-Sanitise file paths derived from user input to prevent directory traversal. Never use `filepath.Join` with untrusted input when the result must stay under a base directory. It cleans the result but does not confine it; a value such as `../../etc/passwd` escapes:
+Sanitize file paths derived from user input to prevent directory traversal. Never use `filepath.Join` with untrusted input when the result must stay under a base directory. It cleans the result but does not confine it; a value such as `../../etc/passwd` escapes:
 
 ```go
 // BAD: userInput can contain "../../etc/passwd" and escape baseDir.
