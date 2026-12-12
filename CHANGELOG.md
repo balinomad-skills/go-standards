@@ -4,6 +4,22 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-12-12
+
+### Added
+
+- A CI check that enforces full release tags for third-party GitHub Actions, with the rule documented in `CONTRIBUTING.md`.
+
+### Changed
+
+- Converted spelling to US English across the skill and project documentation.
+
+### Fixed
+
+- Corrected the action pinning guidance to require full release tags. The previous "stable major tag at minimum" rule was a defect, not a supported behavior: major tags are mutable and are not a stable pin. All example pins and the common-mistakes table now use full release tags.
+- Restricted the release workflow example trigger to version tags (`v[0-9]*`) instead of any `v*` tag.
+- Corrected the SkillMD install command and scope wording.
+
 ## [1.2.0] - 2026-12-03
 
 ### Added
