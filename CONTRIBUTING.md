@@ -57,15 +57,6 @@ Pull requests are reviewed for trigger design, scope, inter-file overlap, routin
 
 Update `CHANGELOG.md`, `README.md`, and relevant docs when a change affects users. State what changed and why. If no documentation change is needed, note that in the pull request.
 
-## Maintainer documentation
-
-Maintainer-only process rules live under `docs/`:
-
-- [`docs/process.md`](docs/process.md): permanent topic-independent process rules.
-- [`docs/maintenance.md`](docs/maintenance.md): permanent skill maintenance rules.
-
-These files are not part of the published skill.
-
 ## Versioning
 
 This skill follows [Semantic Versioning](https://semver.org/). `metadata.version` in `go-standards/SKILL.md` holds the bare version, for example `1.0.0`, with no `v` prefix. Release tags add the prefix, for example `v1.0.0`.
