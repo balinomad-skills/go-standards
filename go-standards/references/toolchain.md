@@ -32,9 +32,9 @@ For reproducible builds, use `go build -trimpath -buildvcs=false -ldflags '-s -w
 
 | Tool                     | Scope | Purpose               | Use when                                          | Invocation                        | Pin              | Minimum Go |
 | ------------------------ | ----- | --------------------- | ------------------------------------------------- | --------------------------------- | ---------------- | ---------- |
-| `golangci-lint`          | all   | Broad linting         | See Linter: golangci-lint                         | `go tool golangci-lint run ./...` | `tool` directive | 1.24       |
-| `gosec`                  | all   | Security scanning     | Enabled through `golangci-lint` (see Security)    | `go tool golangci-lint run ./...` | `golangci-lint`  | 1.24       |
-| `fieldalignment` (govet) | all   | Struct field ordering | Enabled through `golangci-lint` (see Performance) | `go tool golangci-lint run ./...` | `golangci-lint`  | 1.24       |
+| `golangci-lint`          | all   | Broad linting         | See Linter: golangci-lint                         | `golangci-lint run ./...`         | Release tag      | n/a        |
+| `gosec`                  | all   | Security scanning     | Enabled through `golangci-lint` (see Security)    | `golangci-lint run ./...`         | `golangci-lint`  | n/a        |
+| `fieldalignment` (govet) | all   | Struct field ordering | Enabled through `golangci-lint` (see Performance) | `golangci-lint run ./...`         | `golangci-lint`  | n/a        |
 
 ### Security and vulnerabilities
 
@@ -70,7 +70,11 @@ For reproducible builds, use `go build -trimpath -buildvcs=false -ldflags '-s -w
 - Use the same tool pin sources locally and in CI.
 - Pin every CI tool to an exact version, and see `references/ci.md` for the CI-wide rule.
 - An action-provided tool is an exception to the exact-version rule only when the action exposes no exact version input. Pin the action to a stable major tag and treat that tag as the pin source.
-- Prefer a separate tools module for CI-only tools.
+- Use the `tool` directive in the main `go.mod` for Go tool dependencies (Go 1.24+).
+- Use a separate tools module when tool requirements would change the main module's dependency versions.
+- Use a separate tools module when a monorepo shares tools across modules.
+- Tool requirements participate in minimal version selection. Verify that a tool upgrade does not raise the main module's direct dependency versions.
+- When a tool vendor warns against source builds, use the vendor's pinned binary. Treat the vendor version as the pin. For example, golangci-lint warns against source builds.
 - Use `@latest` only in the explicit `go get -tool` upgrade command.
 - Update `go.mod`, `go.sum`, and CI together on a tool upgrade.
 
@@ -134,11 +138,13 @@ linters:
 
 Enable `gosec` through `golangci-lint` for security scanning. See `references/security.md` and the tool inventory above.
 
-Run: `go tool golangci-lint run ./...`
+Run: `golangci-lint run ./...`
+
+Install the pinned vendor binary. The vendor warns against source builds.
 
 When adopting linting on a large legacy codebase, split the work across independent categories in parallel to avoid a monolithic fix session:
 
-- Auto-fixable: `go tool golangci-lint run --fix ./...`
+- Auto-fixable: `golangci-lint run --fix ./...`
 - Security linters: `bodyclose`, `sqlclosecheck`, `gosec`
 - Error handling: `errcheck`, `nilerr`, `wrapcheck`
 - Style/formatting: `gofumpt`, `goimports`, `revive`
