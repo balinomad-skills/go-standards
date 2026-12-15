@@ -97,7 +97,7 @@ This skill follows Go's release cadence. Update the skill after each `goX.Y.0` r
 
 1. Record the facts and derive the affected files as described in Checking a release.
 2. Read each affected claim and decide whether it is still true, now wrong, newly available, or a coverage gap.
-3. If every claim is still true and the release adds no coverage, record `no change` in an issue and stop. Leave the skill files, including `metadata.go_reviewed`, untouched, and do not release.
+3. If every claim is still true and the release adds no coverage, record `no change` in an issue. If no release ships the audit, leave the skill files untouched and stop. If a release ships the audit, skip step 4 and continue at step 5.
 4. Otherwise correct the affected claims and bump `metadata.version` as a PATCH. New coverage is a MINOR, not a patch release.
 5. Update `metadata.go_reviewed`, `metadata.updated`, the coverage baseline line in `go-standards/SKILL.md`, and the review line in `README.md`.
 6. Record the version in `CHANGELOG.md` as Versioning requires, then run the structural check described under Verifying a change before submitting.
