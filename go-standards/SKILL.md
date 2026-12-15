@@ -4,9 +4,9 @@ description: |
     Triggers on all Go coding tasks: writing, reviewing, debugging, improving, or discussing the design of Go code, whether or not any file or code is produced. Applies idiomatic Go standards: error handling, naming, concurrency, interfaces, generics, performance, security, testing, HTTP services, database access, encoding, CLI applications, configuration, build/distribution, tooling, and CI for Go projects. Also triggers when .go files, go.mod, or go.sum are present. Keywords: golang, goroutine, go module, Go project, Go service, generics, net/http, database/sql, encoding/json. Does not apply to general software engineering questions that mention Go incidentally, or to non-Go code in a mixed-language project.
 license: MIT
 metadata:
-    version: 1.2.1
-    updated: 2026-12-12
-    go_reviewed: 1.27.4
+    version: 1.2.2
+    updated: 2026-12-15
+    go_reviewed: 1.27.5
 ---
 
 # Go/Golang Standards
@@ -15,7 +15,7 @@ metadata:
 
 This skill covers Go source code and the Go-specific project files that build, lint, test, and release it. For documentation formatting, follow the repository's Markdown conventions. For architecture decisions that span languages, apply this skill only to the Go components. This skill covers only the Go-side API usage in `references/database.md` (connection handling, context propagation, transactions, scanning), not SQL query design, schema design, or query performance tuning.
 
-Coverage baseline: Go 1.21 through Go 1.27, reviewed against Go 1.27.4 (2026-11-10).
+Coverage baseline: Go 1.21 through Go 1.27, reviewed against Go 1.27.5 (released 2026-12-08).
 
 ## Behavior (always applies)
 

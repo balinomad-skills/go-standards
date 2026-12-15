@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.2] - 2026-12-15
+
+### Changed
+
+- Coverage baseline reviewed against Go 1.27.5.
+
+### Fixed
+
+- Removed the `gh` workflow-log troubleshooting instruction from the CI reference. It was the only path by which third-party text entered the agent's context (Snyk W011).
+- Removed the `gh release create` instruction and changed the GoReleaser inventory invocation to a local snapshot build, so the skill documents no command that publishes to a shared remote system (Snyk W013).
+- Removed the Git-write instructions from the dependency, project-structure, and toolchain guidance.
+
 ## [1.2.1] - 2026-12-12
 
 ### Added
