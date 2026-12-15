@@ -1,6 +1,6 @@
 # CI/CD: GitHub Actions for Go
 
-This reference covers writing production-grade GitHub Actions workflows for Go projects. For troubleshooting existing workflow runs, use the `gh` CLI (`gh run view`, `gh run list`, `gh run view --log-failed`).
+This reference covers writing production-grade GitHub Actions workflows for Go projects.
 
 ## Quick reference
 
@@ -213,7 +213,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-For a library with no binaries, `gh release create` is sufficient. Use GoReleaser when the release needs compiled binaries for multiple platforms or packaged archives.
+A library with no binaries needs no release workflow. The module proxy serves the tagged version. Use GoReleaser when the release needs compiled binaries for multiple platforms or packaged archives.
 
 ## Common CI mistakes
 

@@ -31,5 +31,5 @@ This skill makes no specific third-party package recommendations. The right choi
 
 ## Dependency hygiene
 
-- Pin indirect dependency versions in `go.mod` and record their checksums in `go.sum`. Run `go mod tidy` after a dependency change, then commit `go.mod` and `go.sum` together.
+- Pin indirect dependency versions in `go.mod` and record their checksums in `go.sum`. Run `go mod tidy` after a dependency change. A `go.mod` change without the matching `go.sum` change is incomplete.
 - Run `go tool govulncheck ./...` in CI to catch known vulnerabilities. For the GitHub Actions job that enforces this, see `references/ci.md`.

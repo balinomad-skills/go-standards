@@ -63,4 +63,4 @@ func init() { db = mustConnect() }
 
 - Module path: `github.com/<org>/<repo>` or your canonical domain.
 - Minimum version of Go: set the lowest version that still satisfies the required language features, ideally the current stable release.
-- Run `go mod tidy` before committing; fail CI if `go.mod` or `go.sum` are dirty.
+- Run `go mod tidy` as part of every dependency change. Fail CI if `go.mod` or `go.sum` is dirty afterward.

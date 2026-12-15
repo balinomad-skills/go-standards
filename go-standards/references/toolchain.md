@@ -30,11 +30,11 @@ For reproducible builds, use `go build -trimpath -buildvcs=false -ldflags '-s -w
 
 ### Linting and static analysis
 
-| Tool                     | Scope | Purpose               | Use when                                          | Invocation                        | Pin              | Minimum Go |
-| ------------------------ | ----- | --------------------- | ------------------------------------------------- | --------------------------------- | ---------------- | ---------- |
-| `golangci-lint`          | all   | Broad linting         | See Linter: golangci-lint                         | `golangci-lint run ./...`         | Release tag      | n/a        |
-| `gosec`                  | all   | Security scanning     | Enabled through `golangci-lint` (see Security)    | `golangci-lint run ./...`         | `golangci-lint`  | n/a        |
-| `fieldalignment` (govet) | all   | Struct field ordering | Enabled through `golangci-lint` (see Performance) | `golangci-lint run ./...`         | `golangci-lint`  | n/a        |
+| Tool                     | Scope | Purpose               | Use when                                          | Invocation                | Pin             | Minimum Go |
+| ------------------------ | ----- | --------------------- | ------------------------------------------------- | ------------------------- | --------------- | ---------- |
+| `golangci-lint`          | all   | Broad linting         | See Linter: golangci-lint                         | `golangci-lint run ./...` | Release tag     | n/a        |
+| `gosec`                  | all   | Security scanning     | Enabled through `golangci-lint` (see Security)    | `golangci-lint run ./...` | `golangci-lint` | n/a        |
+| `fieldalignment` (govet) | all   | Struct field ordering | Enabled through `golangci-lint` (see Performance) | `golangci-lint run ./...` | `golangci-lint` | n/a        |
 
 ### Security and vulnerabilities
 
@@ -59,9 +59,9 @@ For reproducible builds, use `go build -trimpath -buildvcs=false -ldflags '-s -w
 
 ### Release
 
-| Tool         | Scope   | Purpose                           | Use when | Invocation                   | Pin       | Minimum Go     |
-| ------------ | ------- | --------------------------------- | -------- | ---------------------------- | --------- | -------------- |
-| `GoReleaser` | release | Binary builds and GitHub Releases | See CI   | `goreleaser release --clean` | `v2.20.3` | Pinned release |
+| Tool         | Scope   | Purpose                             | Use when | Invocation                   | Pin       | Minimum Go     |
+| ------------ | ------- | ----------------------------------- | -------- | ---------------------------- | --------- | -------------- |
+| `GoReleaser` | release | Binary builds and archive packaging | See CI   | `goreleaser release --clean --snapshot` | `v2.20.3` | Pinned release |
 
 ## Tool selection rules
 
@@ -84,7 +84,7 @@ See `references/packages.md` for library selection and `references/performance.m
 
 - `go get -tool pkg@latest` is an explicit upgrade command.
 - Record the resolved version in `go.mod` and `go.sum`.
-- Run tests before you commit the upgrade.
+- Run the full test suite after raising the directive. The upgrade is ready only when the suite passes.
 - CI must not run `go install` or `go get -tool` with `@latest`.
 - `go install pkg@version` is the exact-version fallback for a tool that cannot be a `tool` dependency.
 
