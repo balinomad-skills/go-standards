@@ -73,16 +73,34 @@ repository does not change the value.
 
 ## Tracking Go releases
 
-This skill follows Go's release cadence. Update the skill after each `goX.Y.0` release, expected in February and August. Patch releases do not require a skill release unless they change documented behavior or security guidance.
+This skill follows Go's release cadence. Update the skill after each `goX.Y.0` release, expected in February and August. Audit each new `goX.Y.Z` release newer than `metadata.go_reviewed`, but change the skill only when the release notes name a package, command, or tool behavior that a file under `go-standards/` documents, and the change makes that documented claim wrong, incomplete, or newly available. A security fix qualifies only when it changes a claim the skill makes; a fix that patches an implementation without changing documented behavior qualifies nothing.
 
-Checklist for a new Go minor:
+### Checking a release
+
+1. Record the facts before reading any skill file: the release version, its official date from the [release history](https://go.dev/doc/devel/release), whether it carries security fixes, and the packages and commands the notes name. Cite the release history page and the milestone in the pull request or issue that records the audit.
+2. Classify the release. A `goX.Y.0` release gets the minor checklist. A `goX.Y.Z` release newer than `metadata.go_reviewed` gets the patch checklist; an older patch release is already covered and is skipped.
+3. Derive the affected files by searching, not from a stored list. Search `go-standards/` for the package import path, the exported symbol, the tool or command name, and the release note wording, for example `grep -rln 'net/http' go-standards/`. Confirm against the routing table in `SKILL.md` that no task angle is missed.
+4. Read each affected claim and decide whether it is still true, now wrong, newly available, or a coverage gap. A gap is an issue, not an edit in the same pull request.
+5. Record one outcome per affected claim: no change, correction, addition, or removal. Keep the audit trail in the pull request, or in an issue when the audit produces no change. Do not add release citations, verification notes, or version-basis sections to `go-standards/`.
+
+### Checklist for a new Go minor
 
 1. Read the release notes: language, tools, runtime, compiler, linker, standard library.
 2. Update `references/modernize.md` and the affected reference files.
-3. Update version gates and examples.
+3. Update version gates and examples, including the `toolchain` example in `references/toolchain.md` and the version example in `references/project-context.md`.
 4. Update the CI matrix example in `references/ci.md`.
-5. Update `metadata.go_reviewed` and `metadata.updated`.
-6. Bump `metadata.version` as a MINOR, add a `CHANGELOG.md` entry, and run the structural check.
+5. Update `metadata.go_reviewed` and `metadata.updated` in `go-standards/SKILL.md`, the coverage baseline line in the same file, and the review line in `README.md`.
+6. Bump `metadata.version` as a MINOR and record the version in `CHANGELOG.md` as Versioning requires, then run the structural check described under Verifying a change before submitting.
+7. Merge and tag the release.
+
+### Checklist for a new Go patch
+
+1. Record the facts and derive the affected files as described in Checking a release.
+2. Read each affected claim and decide whether it is still true, now wrong, newly available, or a coverage gap.
+3. If every claim is still true and the release adds no coverage, record `no change` in an issue and stop. Leave the skill files, including `metadata.go_reviewed`, untouched, and do not release.
+4. Otherwise correct the affected claims and bump `metadata.version` as a PATCH. New coverage is a MINOR, not a patch release.
+5. Update `metadata.go_reviewed`, `metadata.updated`, the coverage baseline line in `go-standards/SKILL.md`, and the review line in `README.md`.
+6. Record the version in `CHANGELOG.md` as Versioning requires, then run the structural check described under Verifying a change before submitting.
 7. Merge and tag the release.
 
 ## Verifying a change before submitting
@@ -92,3 +110,5 @@ bash scripts/structural-check.sh
 ```
 
 This runs the structural check described above. It checks `SKILL.md` frontmatter and, when `references/` exists, routing rows and cross-references. A single `SKILL.md` with no `references/` directory is valid. Fix whatever the check reports before opening the pull request. CI runs ShellCheck, the structural check, the link check, and the release tools check on the pull request.
+
+Before a release that changes a version claim, also run `grep -rn` for the previous `go_reviewed` value across `go-standards/` and `README.md`, and confirm that the review line in `README.md` matches the coverage baseline in `SKILL.md`.
