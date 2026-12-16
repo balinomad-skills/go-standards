@@ -71,6 +71,10 @@ Record the version in `CHANGELOG.md` in the same pull request. The release tag a
 It is independent of the skill release version. A script that is local to this
 repository does not change the value.
 
+## Releasing
+
+A release is separate from the Go review. After the version, `CHANGELOG.md`, and metadata are committed, create an annotated tag from `metadata.version` (for example, `v1.2.2` for `1.2.2`) and push it. The Release workflow runs CI, builds `go-standards.zip` and `go-standards.txt`, and attaches them to the GitHub release.
+
 ## Tracking Go releases
 
 This skill follows Go's release cadence. Update the skill after each `goX.Y.0` release, expected in February and August. Audit each new `goX.Y.Z` release newer than `metadata.go_reviewed`, but change the skill only when the release notes name a package, command, or tool behavior that a file under `go-standards/` documents, and the change makes that documented claim wrong, incomplete, or newly available. A security fix qualifies only when it changes a claim the skill makes; a fix that patches an implementation without changing documented behavior qualifies nothing.
