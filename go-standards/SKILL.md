@@ -5,7 +5,7 @@ description: |
 license: MIT
 metadata:
     version: 1.2.2
-    updated: 2026-12-15
+    updated: 2026-12-16
     go_reviewed: 1.27.5
 ---
 
