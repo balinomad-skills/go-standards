@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Removed the `gh` workflow-log troubleshooting instruction from the CI reference. It was the only path by which third-party text entered the agent's context (Snyk W011).
 - Removed the `gh release create` instruction and changed the GoReleaser inventory invocation to a local snapshot build, so the skill documents no command that publishes to a shared remote system (Snyk W013).
 - Removed the Git-write instructions from the dependency, project-structure, and toolchain guidance.
+- Clarified the CI matrix guidance. Pinned exact Go versions and a matrix that uses `go.mod` and `stable` are both valid. A `go-version` value such as `1.27` can resolve to an older patch than the version in `go.mod` and cause a `GOTOOLCHAIN=local` build failure.
 
 ## [1.2.1] - 2026-12-12
 

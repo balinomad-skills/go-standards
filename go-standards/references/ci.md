@@ -25,6 +25,10 @@ Always check the GitHub Marketplace for the latest major version of each action 
 
 Pin every CI dependency. Do not use `latest`, `main`, or `master` for a tool, action, or container image reference. Pin every Go tool to an exact version through the `tool` directive or a versioned requirement. Pin every action to a full release tag, for example `actions/checkout@v7.0.1`. Do not use a major version tag such as `@v4`. A full release tag is mutable. The owner can move `v7.0.1` to a different commit. For stricter security, pin to a full commit SHA with a comment showing the tag. Use the full version tag when human readability is preferred. An action-provided tool is an exception to the exact-version rule when the action exposes no exact version input. In that case, the action tag is the pin source. Pin container images to an exact tag or digest. Floating refs allow supply-chain injection.
 
+Choose one of two valid matrix policies. Pin exact Go versions and bump them when `go.mod` changes. Or derive the minimum from `go.mod` with `go-version-file` and track `stable` for the latest stable Go release.
+
+A `go-version` value such as `1.27` resolves to the latest patch in the action's version manifest. If that manifest lags behind `go.mod`, the installed patch is older than `go.mod` requires. `GOTOOLCHAIN=local` then fails the build. Pin the exact patch to avoid that failure.
+
 **fail-fast:** Set `fail-fast: false` on Go version matrices so a failure on one version does not cancel other jobs.
 
 **go mod tidy check:** Always verify `go.mod` and `go.sum` are clean after a `go mod tidy`. A dirty module is a CI signal that a dependency was added without tidying.
@@ -49,22 +53,29 @@ permissions:
 
 jobs:
   test:
-    name: Test (go${{ matrix.go }})
+    name: Test (${{ matrix.go }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        # Adapt to your go.mod minimum version:
-        # go 1.26 → ["1.26", "1.27"]
-        # go 1.27 → ["1.27"]
-        go: ["1.26", "1.27"]
+        # Minimum Go version from go.mod, plus the latest stable release.
+        go: ["go.mod", "stable"]
 
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - uses: actions/setup-go@v7.1.0
+      - name: Set up Go (from go.mod)
+        if: matrix.go == 'go.mod'
+        uses: actions/setup-go@v7.1.0
         with:
-          go-version: ${{ matrix.go }}
+          go-version-file: "go.mod"
+          cache: true
+
+      - name: Set up Go (stable)
+        if: matrix.go == 'stable'
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version: "stable"
           cache: true
 
       - name: Verify go.mod is tidy
@@ -74,9 +85,25 @@ jobs:
         run: go test -race -shuffle=on -coverprofile=coverage.out ./...
 
       - name: Upload coverage
+        if: matrix.go == 'go.mod'
         uses: codecov/codecov-action@v7.1.1
         with:
           files: coverage.out
+```
+
+When the two jobs select the same Go version, the second job runs the same tests again. If `go.mod` requires a newer version than `stable`, the stable job cannot satisfy `go.mod`. A step that compares the two versions can skip the stable job in either case.
+
+**Pinned versions:** Pin exact versions and bump them when `go.mod` changes. Set `go-version: ${{ matrix.go }}` and list the versions in the matrix.
+
+```yaml
+matrix:
+  # Example versions. Replace them with the versions you support.
+  go: ["1.26.12", "1.27.5"]
+
+steps:
+  - uses: actions/setup-go@v7.1.0
+    with:
+      go-version: ${{ matrix.go }}
 ```
 
 **Key test flags:**
