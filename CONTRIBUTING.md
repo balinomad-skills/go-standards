@@ -90,18 +90,13 @@ This skill follows Go's release cadence. Update the skill after each `goX.Y.0` r
 3. Update version gates and examples, including the `toolchain` example in `references/toolchain.md` and the version example in `references/project-context.md`.
 4. Update the CI matrix example in `references/ci.md`.
 5. Update `metadata.go_reviewed` and `metadata.updated` in `go-standards/SKILL.md`, the coverage baseline line in the same file, and the review line in `README.md`.
-6. Bump `metadata.version` as a MINOR and record the version in `CHANGELOG.md` as Versioning requires, then run the structural check described under Verifying a change before submitting.
-7. Merge and tag the release.
 
 ### Checklist for a new Go patch
 
 1. Record the facts and derive the affected files as described in Checking a release.
 2. Read each affected claim and decide whether it is still true, now wrong, newly available, or a coverage gap.
-3. If every claim is still true and the release adds no coverage, record `no change` in an issue. If no release ships the audit, leave the skill files untouched and stop. If a release ships the audit, skip step 4 and continue at step 5.
-4. Otherwise correct the affected claims and bump `metadata.version` as a PATCH. New coverage is a MINOR, not a patch release.
-5. Update `metadata.go_reviewed`, `metadata.updated`, the coverage baseline line in `go-standards/SKILL.md`, and the review line in `README.md`.
-6. Record the version in `CHANGELOG.md` as Versioning requires, then run the structural check described under Verifying a change before submitting.
-7. Merge and tag the release.
+3. If every claim is still true and the Go release requires no new coverage, record `no change` in an issue. Otherwise, correct, add, or remove the affected claims. File a coverage gap as an issue. Do not add coverage for the gap in the same pull request.
+4. Update `metadata.go_reviewed`, `metadata.updated`, the coverage baseline line in `go-standards/SKILL.md`, and the review line in `README.md`. Update all four after every review, even when you edit no reference file.
 
 ## Verifying a change before submitting
 
