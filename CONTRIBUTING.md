@@ -34,16 +34,19 @@ This repository publishes one Agent Skill under `go-standards/`. A skill is vali
 - Do not use horizontal rules between sections.
 - Do not use bold text as a heading substitute.
 
-CI runs ShellCheck, the structural check, the link check, and the release tools check on every pull request. You can run the structural check locally before you push.
+CI runs ShellCheck, the structural check, the link check, the release tools check, and the Agent Skills validator on every pull request. You can run the structural check locally before you push.
 
-| Check            | What it verifies                                                                                                | Failure meaning                                             |
-| ---------------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| ShellCheck       | Shell syntax and common mistakes in `scripts/*.sh`.                                                             | A copied script may fail at runtime or behave unexpectedly. |
-| Structural check | `SKILL.md` frontmatter, including `license: MIT`, routing rows, and cross-references when `references/` exists. | The skill structure or its reference links are invalid.     |
-| Link check       | Markdown links across the repository.                                                                           | A link points to a missing target.                          |
-| Release tools    | Builds the release assets, runs actionlint, and checks their structure.                                         | A release would publish a broken or incomplete artifact.    |
+| Check            | What it verifies                                                                                                         | Failure meaning                                             |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| ShellCheck       | Shell syntax and common mistakes in `scripts/*.sh`.                                                                      | A copied script may fail at runtime or behave unexpectedly. |
+| Structural check | `SKILL.md` frontmatter, `license: MIT`, routing rows, cross-references when `references/` exists, and no symbolic links. | The skill structure or its reference links are invalid.     |
+| Skills validator | The skill directory against the official Agent Skills specification.                                                     | The skill does not conform to the open standard.            |
+| Link check       | Markdown links across the repository.                                                                                    | A link points to a missing target.                          |
+| Release tools    | Builds the release assets, runs actionlint, and checks their structure.                                                  | A release would publish a broken or incomplete artifact.    |
 
 CI does not check content accuracy, duplication, SKILL.md body length, naming, description rules, or Markdown style. Those are a human review step.
+
+The single-page `.txt` carries `SKILL.md` and `references/*.md` only. Any other file in the skill folder appears in the ZIP only.
 
 ## Workflow action pins
 
@@ -67,13 +70,21 @@ This skill follows [Semantic Versioning](https://semver.org/). `metadata.version
 
 Record the version in `CHANGELOG.md` in the same pull request. The release tag and the `metadata.version` value must describe the same release.
 
+Before pushing a release tag, run the same check the release workflow runs:
+
+```bash
+bash scripts/check-version.sh --tag vX.Y.Z
+```
+
+The script validates `metadata.version`, the top `CHANGELOG.md` section, and the tag. The release workflow repeats the check against the tagged commit and refuses to publish when the values differ. Tags are protected, so validate before pushing.
+
 `scripts/SCRIPT-VERSION` is a managed file. Do not edit it in this repository.
 It is independent of the skill release version. A script that is local to this
 repository does not change the value.
 
 ## Releasing
 
-A release is separate from the Go review. After the version, `CHANGELOG.md`, and metadata are committed, create an annotated tag from `metadata.version` (for example, `v1.2.2` for `1.2.2`) and push it. The Release workflow runs CI, builds `go-standards.zip` and `go-standards.txt`, and attaches them to the GitHub release.
+A release is separate from the Go review. After the version, `CHANGELOG.md`, and metadata are merged, run `bash scripts/check-version.sh --tag vX.Y.Z` with the release version, then create an annotated tag at that commit and push it. The Release workflow runs CI, builds `go-standards.zip` and `go-standards.txt`, and attaches them to the GitHub release.
 
 ## Tracking Go releases
 
@@ -108,6 +119,6 @@ This skill follows Go's release cadence. Update the skill after each `goX.Y.0` r
 bash scripts/structural-check.sh
 ```
 
-This runs the structural check described above. It checks `SKILL.md` frontmatter and, when `references/` exists, routing rows and cross-references. A single `SKILL.md` with no `references/` directory is valid. Fix whatever the check reports before opening the pull request. CI runs ShellCheck, the structural check, the link check, and the release tools check on the pull request.
+This runs the structural check described above. It checks `SKILL.md` frontmatter and, when `references/` exists, routing rows and cross-references. It rejects symbolic links inside the skill folder. A single `SKILL.md` with no `references/` directory is valid. Fix whatever the check reports before opening the pull request. CI runs ShellCheck, the structural check, the link check, the release tools check, and the Agent Skills validator on the pull request.
 
 Before a release that changes a version claim, also run `grep -rn` for the previous `go_reviewed` value across `go-standards/` and `README.md`, and confirm that the review line in `README.md` matches the coverage baseline in `SKILL.md`.
