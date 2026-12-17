@@ -22,6 +22,7 @@ This repository publishes one Agent Skill under `go-standards/`. A skill is vali
 - `go-standards/SKILL.md`'s `name:` field matches the folder it lives in, exactly. A mismatch breaks skill discovery silently, with nothing to point at when it happens.
 - `go-standards/SKILL.md` declares `license: MIT` at the top level, outside `metadata`. The generated repository ships an MIT license, and the manifest must agree with it.
 - `SKILL.md`'s `description:` states the trigger condition in its first sentence, and includes at least one explicit exclusion ("Does not apply to...").
+- `SKILL.md`'s `metadata.version` is unquoted. `metadata.updated`, when present, is quoted, for example `updated: "2026-12-18"`, because a YAML 1.1 parser parses an unquoted date as a date object.
 - `SKILL.md`'s body stays under 500 lines. Anything longer belongs in `references/`, loaded on demand, not in the file every session pays for whether it is needed or not.
 
 ## Markdown conventions
@@ -34,12 +35,13 @@ This repository publishes one Agent Skill under `go-standards/`. A skill is vali
 - Do not use horizontal rules between sections.
 - Do not use bold text as a heading substitute.
 
-CI runs ShellCheck, the structural check, the link check, the release tools check, and the Agent Skills validator on every pull request. You can run the structural check locally before you push.
+CI runs ShellCheck, the structural check, the SkillMD lint, the link check, the release tools check, and the Agent Skills validator on every pull request. You can run the structural check locally before you push.
 
 | Check            | What it verifies                                                                                                         | Failure meaning                                             |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
 | ShellCheck       | Shell syntax and common mistakes in `scripts/*.sh`.                                                                      | A copied script may fail at runtime or behave unexpectedly. |
 | Structural check | `SKILL.md` frontmatter, `license: MIT`, routing rows, cross-references when `references/` exists, and no symbolic links. | The skill structure or its reference links are invalid.     |
+| SkillMD lint     | `SKILL.md` against the SkillMD specification, with warnings treated as errors.                                           | The skill would fail its published listing and audit.       |
 | Skills validator | The skill directory against the official Agent Skills specification.                                                     | The skill does not conform to the open standard.            |
 | Link check       | Markdown links across the repository.                                                                                    | A link points to a missing target.                          |
 | Release tools    | Builds the release assets, runs actionlint, and checks their structure.                                                  | A release would publish a broken or incomplete artifact.    |
@@ -119,6 +121,6 @@ This skill follows Go's release cadence. Update the skill after each `goX.Y.0` r
 bash scripts/structural-check.sh
 ```
 
-This runs the structural check described above. It checks `SKILL.md` frontmatter and, when `references/` exists, routing rows and cross-references. It rejects symbolic links inside the skill folder. A single `SKILL.md` with no `references/` directory is valid. Fix whatever the check reports before opening the pull request. CI runs ShellCheck, the structural check, the link check, the release tools check, and the Agent Skills validator on the pull request.
+This runs the structural check described above. It checks `SKILL.md` frontmatter and, when `references/` exists, routing rows and cross-references. It rejects symbolic links inside the skill folder. A single `SKILL.md` with no `references/` directory is valid. Fix whatever the check reports before opening the pull request. CI runs ShellCheck, the structural check, the SkillMD lint, the link check, the release tools check, and the Agent Skills validator on the pull request.
 
 Before a release that changes a version claim, also run `grep -rn` for the previous `go_reviewed` value across `go-standards/` and `README.md`, and confirm that the review line in `README.md` matches the coverage baseline in `SKILL.md`.

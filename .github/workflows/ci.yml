@@ -32,6 +32,19 @@ jobs:
       - name: Run structural checks
         run: bash scripts/structural-check.sh
 
+  skillmd-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: skillmds/skillmd/action@v1.5.2
+        with:
+          path: .
+          strict: "true"
+
   link-check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -105,7 +118,7 @@ jobs:
   ci-gate:
     name: CI gate
     if: always()
-    needs: [shellcheck, structural-check, link-check, release-tools, action-pins]
+    needs: [shellcheck, structural-check, skillmd-lint, link-check, release-tools, action-pins]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

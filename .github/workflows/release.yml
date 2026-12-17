@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: write
+  security-events: write
 
 concurrency:
   group: release-${{ github.ref }}
@@ -36,7 +37,7 @@ jobs:
       # The release body is added manually after this workflow publishes the
       # release. This workflow only builds and attaches the assets.
       - name: Attach artifacts to release
-        uses: softprops/action-gh-release@v3.0.5
+        uses: softprops/action-gh-release@v3.0.6
         with:
           working_directory: ${{ steps.build_assets.outputs.release_asset_dir }}
           files: |

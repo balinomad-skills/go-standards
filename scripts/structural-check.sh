@@ -79,6 +79,67 @@ info() {
 }
 
 #######################################
+# Read one scalar value from the metadata mapping in SKILL.md.
+# Arguments:
+#   $1  Path to SKILL.md
+#   $2  Metadata key without the colon
+# Outputs:
+#   Scalar value to STDOUT
+# Returns:
+#   1 when the key is absent
+#######################################
+read_metadata_scalar() {
+  local skill_md="$1"
+  local key="$2"
+
+  awk -v key="${key}" '
+    NR == 1 && $0 == "---" {
+      frontmatter = 1
+      next
+    }
+    frontmatter && $0 == "---" {
+      exit 1
+    }
+    frontmatter && $1 == "metadata:" {
+      in_metadata = 1
+      next
+    }
+    frontmatter && in_metadata && /^[^[:space:]#]/ {
+      in_metadata = 0
+    }
+    frontmatter && in_metadata && $1 == key ":" {
+      line = $0
+      sub(/^[[:space:]]*[^:]+:[[:space:]]*/, "", line)
+      sub(/[[:space:]]+#.*$/, "", line)
+      sub(/[[:space:]]+$/, "", line)
+      print line
+      found = 1
+      exit
+    }
+    END {
+      exit found ? 0 : 1
+    }
+  ' "${skill_md}"
+}
+
+#######################################
+# Test whether a scalar value is wrapped in matching quotes.
+# Arguments:
+#   $1  Scalar value
+# Returns:
+#   0 when the value starts and ends with the same quote character
+#   1 otherwise
+#######################################
+is_quoted() {
+  local value="$1"
+  local quote
+
+  quote="${value:0:1}"
+  [[ "${quote}" == "\"" || "${quote}" == "'" ]] || return 1
+  [[ "${value#"${value%?}"}" == "${quote}" ]]
+}
+
+#######################################
 # Check that SKILL.md opens with usable frontmatter.
 # Globals:
 #   SKILL_MD, FAILED
@@ -128,6 +189,35 @@ check_frontmatter() {
   fi
   if [[ "${missing}" -eq 0 ]]; then
     info "frontmatter has name and description"
+  fi
+}
+
+#######################################
+# Check the quoting style of metadata scalars in SKILL.md.
+# Globals:
+#   SKILL_MD, FAILED
+# Outputs:
+#   Failure lines to STDERR or result line to STDOUT
+#######################################
+check_metadata_scalars() {
+  local version
+  local updated
+  local failed_before="${FAILED}"
+
+  if version="$(read_metadata_scalar "${SKILL_MD}" version)"; then
+    if is_quoted "${version}"; then
+      err "metadata.version must be unquoted"
+    fi
+  fi
+
+  if updated="$(read_metadata_scalar "${SKILL_MD}" updated)"; then
+    if ! is_quoted "${updated}"; then
+      err "metadata.updated must be quoted"
+    fi
+  fi
+
+  if [[ "${FAILED}" -eq "${failed_before}" ]]; then
+    info "metadata scalars checked"
   fi
 }
 
@@ -281,6 +371,7 @@ check_cross_references_resolve() {
 #######################################
 main() {
   check_frontmatter
+  check_metadata_scalars
   check_license
   check_no_symlinks
   check_routing_table_matches_disk
