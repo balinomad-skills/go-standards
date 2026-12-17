@@ -47,6 +47,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Validate against the Agent Skills specification
+        run: |
+          python -m pip install --disable-pip-version-check skills-ref==0.1.1
+          agentskills validate go-standards
       - uses: actions/setup-go@v7.1.0
         with:
           go-version: "1.27"
@@ -57,18 +64,35 @@ jobs:
       - name: Smoke-test release artifacts
         run: |
           release_asset_dir="${RUNNER_TEMP}/release-assets"
+          work_dir="${RUNNER_TEMP}/release-check"
+          mkdir -p "${work_dir}"
           bash scripts/package.sh --output-dir "${release_asset_dir}"
           bash scripts/single-page.sh --output-dir "${release_asset_dir}"
-          test -f "${release_asset_dir}/go-standards.zip"
-          test -f "${release_asset_dir}/go-standards.txt"
-          if unzip -Z1 "${release_asset_dir}/go-standards.zip" | grep -vq '^go-standards/'; then
+          txt_file="${release_asset_dir}/go-standards.txt"
+          zip_file="${release_asset_dir}/go-standards.zip"
+          test -f "${zip_file}"
+          test -f "${txt_file}"
+          unzip -Z1 "${zip_file}" >"${work_dir}/zip-entries.txt"
+          if grep -vq '^go-standards/' "${work_dir}/zip-entries.txt"; then
             echo "ZIP contains an entry outside the skill folder" >&2
             exit 1
           fi
-          expected_files="$(find go-standards -type f -name '*.md' | wc -l)"
-          actual_files="$(grep -c '^--- BEGIN_FILE: .* : .* ---$' "${release_asset_dir}/go-standards.txt")"
-          test "${actual_files}" -eq "${expected_files}"
-          grep -q 'If it asks a question, stop and wait for the answer' "${release_asset_dir}/go-standards.txt"
+          # The ZIP mirrors the skill folder; the single-page text carries the Markdown it emits.
+          find go-standards -type f | sed 's|^go-standards/||' | sort >"${work_dir}/tree-files.txt"
+          grep -v '/$' "${work_dir}/zip-entries.txt" | sed 's|^go-standards/||' | sort >"${work_dir}/zip-files.txt"
+          diff -u "${work_dir}/tree-files.txt" "${work_dir}/zip-files.txt"
+          {
+            printf 'SKILL.md\n'
+            find go-standards/references -type f -name '*.md' 2>/dev/null | sed 's|^go-standards/||'
+          } | sort >"${work_dir}/txt-expected.txt"
+          sed -n 's/^--- BEGIN_FILE: [^ ]* : \(.*\) ---$/\1/p' "${txt_file}" | sort >"${work_dir}/from-txt.txt"
+          diff -u "${work_dir}/txt-expected.txt" "${work_dir}/from-txt.txt"
+          begin_count="$(grep -c '^--- BEGIN_FILE: ' "${txt_file}" || true)"
+          end_count="$(grep -c '^--- END_FILE: ' "${txt_file}" || true)"
+          test "${begin_count}" -eq "${end_count}"
+          boundary_count="$(sed -n 's/^--- \(BEGIN\|END\)_FILE: \([^ ]*\).*/\2/p' "${txt_file}" | sort -u | wc -l)"
+          test "${boundary_count}" -eq 1
+          grep -q 'If it asks a question, stop and wait for the answer' "${txt_file}"
 
   action-pins:
     runs-on: ubuntu-latest
