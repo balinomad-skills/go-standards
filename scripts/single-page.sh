@@ -9,7 +9,7 @@ set -euo pipefail
 #   bash scripts/single-page.sh --output-dir <dir>
 #
 # Output:
-#   <output-dir>/go-standards.txt
+#   <output-dir>/<skill>.txt
 
 if [[ $# -ne 2 || "${1:-}" != "--output-dir" ]]; then
   echo "usage: bash ${0##*/} --output-dir <dir>" >&2
@@ -27,14 +27,45 @@ readonly ASSET_DIR
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 readonly REPO_ROOT
 
-SKILL_NAME="go-standards"
-readonly SKILL_NAME
-readonly SKILL_DIR="${REPO_ROOT}/${SKILL_NAME}"
+SKILL_DIR=""
+SKILL_NAME=""
 
-if [[ ! -f "${SKILL_DIR}/SKILL.md" ]]; then
-  echo "error: SKILL.md not found in skill folder (${SKILL_DIR})" >&2
-  exit 1
-fi
+#######################################
+# Find the single skill directory at the repository root.
+# Globals:
+#   REPO_ROOT
+#   SKILL_DIR
+#   SKILL_NAME
+# Exits:
+#   1 when zero or more than one SKILL.md is found
+#######################################
+discover_skill_dir() {
+  local candidate
+  local found=""
+  local count=0
+
+  for candidate in "${REPO_ROOT}"/*/SKILL.md; do
+    [[ -e "${candidate}" ]] || continue
+    found="${candidate}"
+    count=$((count + 1))
+  done
+
+  if ((count == 0)); then
+    echo "error: no */SKILL.md found under ${REPO_ROOT}" >&2
+    exit 1
+  fi
+  if ((count > 1)); then
+    echo "error: multiple */SKILL.md found under ${REPO_ROOT}; expected exactly one" >&2
+    exit 1
+  fi
+
+  SKILL_DIR="${found%/SKILL.md}"
+  SKILL_NAME="${SKILL_DIR##*/}"
+}
+
+discover_skill_dir
+readonly SKILL_DIR
+readonly SKILL_NAME
 
 if ! mkdir -p "${ASSET_DIR}"; then
   echo "error: cannot create output directory (${ASSET_DIR})" >&2

@@ -14,9 +14,42 @@ fi
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 readonly REPO_ROOT
 
-SKILL_NAME="go-standards"
-readonly SKILL_NAME
-readonly SKILL_DIR="${REPO_ROOT}/${SKILL_NAME}"
+SKILL_DIR=""
+SKILL_MD=""
+
+#######################################
+# Find the single skill directory at the repository root.
+# Globals:
+#   REPO_ROOT
+#   SKILL_DIR
+# Exits:
+#   1 when zero or more than one SKILL.md is found
+#######################################
+discover_skill_dir() {
+  local candidate
+  local found=""
+  local count=0
+
+  for candidate in "${REPO_ROOT}"/*/SKILL.md; do
+    [[ -e "${candidate}" ]] || continue
+    found="${candidate}"
+    count=$((count + 1))
+  done
+
+  if ((count == 0)); then
+    echo "error: no */SKILL.md found under ${REPO_ROOT}" >&2
+    exit 1
+  fi
+  if ((count > 1)); then
+    echo "error: multiple */SKILL.md found under ${REPO_ROOT}; expected exactly one" >&2
+    exit 1
+  fi
+
+  SKILL_DIR="${found%/SKILL.md}"
+}
+
+discover_skill_dir
+readonly SKILL_DIR
 readonly SKILL_MD="${SKILL_DIR}/SKILL.md"
 FAILED=0
 
@@ -43,21 +76,6 @@ err() {
 #######################################
 info() {
   echo "OK: $*"
-}
-
-#######################################
-# Check that the skill folder's SKILL.md exists.
-# Globals:
-#   SKILL_DIR, SKILL_MD
-# Exits:
-#   1 when the file is missing
-#######################################
-check_skill_md_exists() {
-  if [[ ! -f "${SKILL_MD}" ]]; then
-    err "SKILL.md not found in skill folder: ${SKILL_DIR}"
-    exit 1
-  fi
-  info "SKILL.md present in skill folder"
 }
 
 #######################################
@@ -158,6 +176,27 @@ check_license() {
 }
 
 #######################################
+# Reject symbolic links inside the skill directory.
+# Globals:
+#   SKILL_DIR, FAILED
+# Outputs:
+#   Failure lines to STDERR or result line to STDOUT
+#######################################
+check_no_symlinks() {
+  local failed_before="${FAILED}"
+  local link
+
+  while IFS= read -r link; do
+    [[ -z "${link}" ]] && continue
+    err "symbolic link inside the skill directory: ${link}"
+  done < <(find "${SKILL_DIR}" -type l | sed "s|^${SKILL_DIR}/||" | sort)
+
+  if [[ "${FAILED}" -eq "${failed_before}" ]]; then
+    info "no symbolic links in the skill directory"
+  fi
+}
+
+#######################################
 # Compare SKILL.md routing references with reference files.
 # Globals:
 #   SKILL_DIR, SKILL_MD, FAILED
@@ -241,9 +280,9 @@ check_cross_references_resolve() {
 #   1 when any structural check fails
 #######################################
 main() {
-  check_skill_md_exists
   check_frontmatter
   check_license
+  check_no_symlinks
   check_routing_table_matches_disk
   check_cross_references_resolve
 
